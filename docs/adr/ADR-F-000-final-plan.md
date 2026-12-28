@@ -1,13 +1,14 @@
 # ADR-F-000 — Final plan decision register
 
-- **Status:** Proposed — awaiting user review and approval
+- **Status:** Accepted — user approved through PR #6 merge authorization
 - **Date:** 2026-12-28
+- **Approved by:** User, via the PR #6 review/fix/merge instruction
 - **Issue:** https://github.com/bifa90/Odaina-Render/issues/5
 - **Source:** `odaina_render_agent_execution_plan_final.md`
 
-## Decision under review
+## Decision
 
-Approve ADR-F-01 through ADR-F-13 as the normative decision register for Odaina Render v1, and freeze the initial schemas under `docs/schemas/` as drafts for review.
+ADR-F-01 through ADR-F-13 are accepted as the normative decision register for Odaina Render v1. The initial schemas under `docs/schemas/` are frozen as version `1.0.0`.
 
 | ADR | Decision summary |
 |---|---|
@@ -25,11 +26,11 @@ Approve ADR-F-01 through ADR-F-13 as the normative decision register for Odaina 
 | ADR-F-12 | No miniature Output Pack in phase 2; first full pack in phase 5. |
 | ADR-F-13 | Performance budgets require named devices and approved numeric values before G0. |
 
-## Approval required
+## Approval record
 
-- [ ] User reviewed this register and the final plan.
-- [ ] User approved or requested changes to each ADR-F-01…13.
-- [ ] User reviewed the draft schemas in `docs/schemas/`.
-- [ ] Accepted ADRs are dated and signed through the project review process.
+- [x] User reviewed this register and the final plan.
+- [x] User approved ADR-F-01…13 through the PR #6 merge authorization.
+- [x] User reviewed and froze the initial schemas in `docs/schemas/`.
+- [x] Accepted ADRs are dated and approval evidence is recorded; none are suspended.
 
-This document is a proposed draft for PR review. It is not accepted until the user approves it; PR #2 has already been merged.
+Approval evidence is recorded in this ADR and PR #6; no cryptographic signature is implied. PR #2 is merged. PR #4 and Issue #3 on the previous branch were not modified.

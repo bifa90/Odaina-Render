@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "project.schema.json",
-  "title": "Odaina project — draft",
+  "title": "Odaina project",
   "type": "object",
   "required": ["schema_version", "project_id", "elements"],
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0.0-draft" },
+    "schema_version": { "type": "string", "const": "1.0.0" },
     "project_id": { "type": "string", "minLength": 1 },
     "elements": {
       "type": "array",

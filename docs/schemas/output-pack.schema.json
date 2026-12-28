@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "output-pack.schema.json",
-  "title": "Odaina output pack — draft",
+  "title": "Odaina output pack",
   "type": "object",
   "required": ["pack_id", "views", "variant_matrix", "profiles", "naming_pattern", "board_template", "include_schedules", "include_manifest"],
   "properties": {

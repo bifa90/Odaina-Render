@@ -30,7 +30,7 @@ jobs:
         with:
           components: rustfmt, clippy
 
-      - name: Validate JSON schemas
+      - name: Validate JSON syntax and schema structure
         run: ${{ matrix.python }} scripts/validate_json.py
 
       - name: Check formatting

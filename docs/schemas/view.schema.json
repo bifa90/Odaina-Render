@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "view.schema.json",
-  "title": "Odaina view — draft",
+  "title": "Odaina view",
   "type": "object",
   "required": ["id", "name", "kind", "camera", "visible_layers_zones", "lighting_scene", "default_profile"],
   "properties": {

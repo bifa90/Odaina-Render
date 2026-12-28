@@ -24,7 +24,7 @@ def main() -> None:
             raise SystemExit(f"{path}: top-level type must be object")
         print(f"OK {path.relative_to(ROOT)}")
 
-    print(f"Validated {len(paths)} JSON schema documents")
+    print(f"Validated JSON syntax and required top-level fields for {len(paths)} schema documents")
 
 
 if __name__ == "__main__":

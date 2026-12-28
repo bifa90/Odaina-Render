@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "block.schema.json",
-  "title": "Odaina block — draft",
+  "title": "Odaina block",
   "type": "object",
   "required": ["id", "dims_m", "origin", "coordinate_space", "category", "material_slots", "license", "thumbnail", "lod_policy"],
   "properties": {

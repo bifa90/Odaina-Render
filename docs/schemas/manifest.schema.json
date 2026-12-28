@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "manifest.schema.json",
-  "title": "Odaina canonical manifest — draft",
+  "title": "Odaina canonical manifest",
   "type": "object",
   "required": ["project_fingerprint", "cook_fingerprint", "settings_fingerprint", "files", "warnings", "build_version"],
   "properties": {

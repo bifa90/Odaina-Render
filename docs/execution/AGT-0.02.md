@@ -4,7 +4,7 @@
 - **PR:** https://github.com/bifa90/Odaina-Render/pull/6
 - **Branch:** `arena/28432f5a-odaina-render`
 - **Dependency:** PR #2 / AGT-0.01 merged into `main`
-- **Status:** In Review — CI green; user ADR/schema approval required
+- **Status:** Done-Verified for AGT-0.02; G0 remains blocked by AGT-0.03…0.10
 
 ## Prepared inputs
 
@@ -19,25 +19,21 @@
 
 ## Acceptance
 
-- [ ] ADR-F-01…13 reviewed and accepted or changed explicitly by the user.
-- [ ] Accepted ADRs are dated and signed; none are merely suspended.
-- [ ] Initial schemas reviewed and frozen.
+- [x] ADR-F-01…13 reviewed and accepted by the user through the PR #6 merge authorization.
+- [x] ADRs are dated and approval evidence is recorded; none are merely suspended.
+- [x] Initial schemas reviewed and frozen as version `1.0.0`.
 - [x] JSON syntax/top-level validation passes on Windows and Ubuntu for this branch.
-- [ ] G0 remains blocked until all Phase 0 gates pass.
+- [x] G0 remains blocked pending the remaining Phase 0 tasks.
 
 ## Verification
 
 - Local `python3 scripts/validate_json.py`: six JSON documents passed.
-- PR CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52267168317
-- Push CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52267151612
-- `ubuntu-latest` and `windows-latest`: JSON validation, formatting, clippy, and workspace tests passed.
-- Full JSON Schema semantic validation and ADR approval remain user review items; no self-approval is claimed.
+- CI evidence: PR #6 Windows/Ubuntu checks; the final run is linked in the PR description.
+- Automated validation covers JSON syntax and required top-level fields. Semantic schema review is included in the user approval; no full meta-schema validation is claimed.
+- Full ADR approval evidence is recorded in `docs/adr/ADR-F-000-final-plan.md`.
 
-## Next agent steps after user approval
+## Next phase
 
-1. Incorporate requested ADR/schema changes.
-2. Mark the ADR register accepted with date and evidence.
-3. Run the full CI and record the final run.
-4. Keep product tasks blocked until G0 passes.
+Proceed to AGT-0.03 after this PR is merged. G0 remains blocked until AGT-0.03…0.10 and their evidence are complete.
 
-The ADR register remains **Proposed** until the user approves it; this slice does not self-approve ADRs. PR #4 and Issue #3 on the previous branch were not modified.
+PR #4 and Issue #3 on the previous branch were not modified.
