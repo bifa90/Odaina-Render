@@ -31,11 +31,13 @@ Inventory current Rust, GitHub Actions, Python, workspace crates, and assets; re
 - Initial push CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52268594094
 - Cumulative-workflow PR CI run at `7c3104e`: https://github.com/bifa90/Odaina-Render/actions/runs/52269657349
 - Cumulative-workflow push CI run at `7c3104e`: https://github.com/bifa90/Odaina-Render/actions/runs/52269649978
+- License-change PR CI run at `1bd87ea`: https://github.com/bifa90/Odaina-Render/actions/runs/52271401708
+- License-change push CI run at `1bd87ea`: https://github.com/bifa90/Odaina-Render/actions/runs/52271392505
+- Local LICENSE, TOML, JSON, and diff validation after the license group: PASS.
 - `ubuntu-latest` and `windows-latest`: JSON syntax/structure, formatting, clippy, and workspace tests passed.
 - No product code or media assets were added.
 
 ## Next steps
 
-1. Record the latest CI evidence for the root `LICENSE` change in PR #8.
-2. AGT-0.04 still requires Corpus assets with source and usage rights; do not start it until those inputs are available.
-3. Complete the remaining Phase 0 gates before merging the cumulative PR; merging occurs only at phase end.
+1. AGT-0.04 still requires Corpus assets with source and usage rights; do not start it until those inputs are available.
+2. Complete the remaining Phase 0 gates before merging the cumulative PR; merging occurs only at phase end.
