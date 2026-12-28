@@ -2,11 +2,12 @@
 
 ## الوثائق التنفيذية
 
-- [الخطة النهائية — Agent Execution Plan Final v1.0](odaina_render_agent_execution_plan_final.md)
+- [الخطة النهائية — Agent Execution Plan Final v1.1](odaina_render_agent_execution_plan_final.md)
+- [ADR-W-01 — عقد العمل التراكمي](docs/adr/ADR-W-01-cumulative-phase-workflow.md)
 - [مراجعة تاريخية للنسخة السابقة والتعارضات](review_odaina_render_prompt_plan.md)
 - [تعليمات الوكيل](AGENTS.md)
 
-الحالة الحالية: `AGT-0.01` منجز بدليل CI الناجح على Windows/Ubuntu، وPR #2 مفتوح للمراجعة. **G0 لم يُجتز بعد**؛ لا تبدأ مهام المنتج قبل اجتيازها.
+الحالة الحالية: `AGT-0.01` و`AGT-0.02` مدمجان. **PR #8** هو PR تراكمي مفتوح لمرحلة 0 وفق `ADR-W-01`، و`B-01` ترخيص المشروع ما زال مفتوحًا. **G0 لم يُجتز**؛ لا تبدأ مهام المنتج قبل اجتيازها.
 
-- [سجل المهمة AGT-0.01](docs/execution/AGT-0.01.md)
-- [نتائج CI](https://github.com/bifa90/Odaina-Render/actions/runs/52261920796)
+- [سجل AGT-0.02](docs/execution/AGT-0.02.md)
+- [سجل AGT-0.03 وB-01](docs/execution/AGT-0.03.md)

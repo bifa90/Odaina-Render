@@ -3,6 +3,7 @@
 - **Issue:** https://github.com/bifa90/Odaina-Render/issues/7
 - **PR:** https://github.com/bifa90/Odaina-Render/pull/8
 - **Branch:** `arena/8d700940-odaina-render`
+- **Workflow:** Cumulative phase PR per `ADR-W-01`
 - **Status:** Blocked — `B-01` project-license confirmation required; CI green
 
 ## Scope
