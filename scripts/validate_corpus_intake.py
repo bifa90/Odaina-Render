@@ -26,6 +26,14 @@ SHA256_PATTERN = re.compile(r"^[0-9a-fA-F]{64}$")
 SIZE_PATTERN = re.compile(r"^[0-9]+$")
 
 
+def _configure_console_output():
+    """Keep non-ASCII asset names printable on legacy Windows consoles."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="backslashreplace")
+
+
 class IntakeError(ValueError):
     """Raised when an intake record is invalid."""
 
@@ -166,6 +174,7 @@ def validate_intake(csv_path, assets_dir=None, metadata_only=False):
 
 
 def main(argv=None):
+    _configure_console_output()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "csv",

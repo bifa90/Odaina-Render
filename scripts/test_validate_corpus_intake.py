@@ -3,14 +3,17 @@
 
 import csv
 import hashlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from validate_corpus_intake import (
     IntakeError,
     OPTIONAL_FIELDS,
     REQUIRED_FIELDS,
+    main,
     validate_intake,
 )
 
@@ -164,6 +167,23 @@ class CorpusIntakeTests(unittest.TestCase):
             )
             with self.assertRaises(IntakeError):
                 validate_intake(path, metadata_only=True)
+
+    def test_non_ascii_filename_supports_legacy_console_encoding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "intake.csv"
+            write_csv(path, [make_row(file_name="اختبار مسجد.skp")])
+            stdout_buffer = io.BytesIO()
+            stderr_buffer = io.BytesIO()
+            stdout = io.TextIOWrapper(stdout_buffer, encoding="cp1252")
+            stderr = io.TextIOWrapper(stderr_buffer, encoding="cp1252")
+            with patch("sys.stdout", stdout), patch("sys.stderr", stderr):
+                result = main([str(path), "--metadata-only"])
+                stdout.flush()
+                stderr.flush()
+            output = stdout_buffer.getvalue().decode("cp1252")
+            self.assertEqual(result, 0)
+            self.assertIn("\\u0627", output)
+            self.assertEqual(stderr_buffer.getvalue(), b"")
 
 
 if __name__ == "__main__":
