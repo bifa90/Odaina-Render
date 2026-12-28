@@ -16,9 +16,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
+        include:
+          - os: ubuntu-latest
+            python: python3
+          - os: windows-latest
+            python: python
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -27,6 +29,9 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+
+      - name: Validate JSON schemas
+        run: ${{ matrix.python }} scripts/validate_json.py
 
       - name: Check formatting
         run: cargo fmt --all -- --check
