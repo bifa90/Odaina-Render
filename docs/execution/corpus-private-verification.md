@@ -1,6 +1,6 @@
 # Private Corpus verification — 2026-12-28
 
-Scope: owner-declared assets, including two initial personal project/student-lesson samples, nine newly received SKP files, derived GLB test assets, and a two-sample six-format scratch study, for **private testing only**. The owner asserts full ownership of approximately 20 projects, mostly SKP, including personal/student-teaching work, rejected client concepts for which the owner says the client has a different version and no rights, and unfinished projects. This aggregate statement is not independent legal verification or public-distribution clearance; per-file categories and completeness require metadata. Uploads were still ongoing at the latest inventory. This is not an AGT-0.04/G0 completion claim.
+Scope: owner-declared assets for **private testing only**: 21 SKP files, three RVT files, two derived GLB test assets, 13 private images, and a two-sample six-format scratch study. The owner asserts full ownership of approximately 20 projects, mostly SKP, including personal/student-teaching work, rejected client concepts for which the owner says the client has a different version and no rights, and unfinished projects. This aggregate statement is not independent legal verification or public-distribution clearance; per-file categories and completeness require metadata. The owner reports that the upload is complete; the latest Drive inventory contained 43 files. This is not an AGT-0.04/G0 completion claim.
 
 ## Source fingerprints
 
@@ -26,9 +26,9 @@ For each original SKP, `gsketch info <file> --json` exited successfully. `gsketc
 
 Raw JSON, exported `.gsk` files, dimensions, names, and other project details were kept in temporary storage outside Git. Rechecking the original files after export produced the same SHA-256 fingerprints.
 
-## New owner-declared SKP batch — 2026-12-28
+## Earlier owner-declared SKP batch — 2026-12-28
 
-At the latest Drive inventory, folder `11tvb3WALwVZvrjeNJy6WKbSh9CIS1LRr` contained 29 files: 11 SKP files in total (the two initial files plus nine new arrivals), two GLBs, 12 screenshots, three intake documents, and the GSketch archive. Only the nine new SKP files in this current batch were downloaded and checked. The files were moved from the temporary connector destination to the ignored `corpus/private/` directory; no private media was added to Git.
+At the earlier Drive inventory, folder `11tvb3WALwVZvrjeNJy6WKbSh9CIS1LRr` contained 29 files: 11 SKP files in total (the two initial files plus nine new arrivals), two GLBs, 12 screenshots, three intake documents, and the GSketch archive. Only the nine new SKP files in that earlier batch were downloaded and checked. The files were moved from the temporary connector destination to the ignored `corpus/private/` directory; no private media was added to Git.
 
 Each local file matched the Drive-reported byte size and MD5 checksum. SHA-256 was calculated independently after download. Every file had a UTF-16LE BOM and `SketchUp Model` marker in its first 4 KiB; these are signature smoke checks, not model-version or import-fidelity proof.
 
@@ -63,6 +63,50 @@ GSketch 0.1.50 successfully parsed all nine files with `info --json` and `cutlis
 | `personal-mosque-test` | 91840 | 10 | 4 | 0 | 1 page |
 
 GSketch `info.faces` must not be equated with Assimp triangle counts. The preview drawings show several layouts whose geometry is distant, sparse, or visually incomplete; no file was rejected solely on this preliminary rendering. Instead, all nine remain **pending project-owner review of visual completeness and approved expectations**. They are not automatically accepted reference packs or expected-output references.
+
+## Final owner-declared batch — completed upload, 2026-12-28
+
+The completed-upload Drive inventory contained **43 files**: 21 SKP, three RVT, two GLB, 13 images, three intake documents, and the GSketch archive. Fourteen files were newly received in this final batch: ten SKP, three RVT, and `الغسيل.jpg`. They were downloaded privately and moved to `corpus/private/` (the image to `corpus/private/screenshots/`). No private media was added to Git.
+
+Each new file matched the Drive-reported byte size and MD5 checksum. SHA-256 was calculated independently after download. All 26 model files now have distinct SHA-256 fingerprints; this does not establish that they represent distinct projects, because filename variants and relationships still require owner confirmation.
+
+| Asset | File | Size (bytes) | Local SHA-256 | Verification scope |
+|---|---|---:|---|---|
+| `personal-222-copy-2` | `222 (2).skp` | 1730079 | `403a2f2629abd9a9808f2fc35d7ecae3dd38330a155fdd0915e0099f68a40fa7` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-eee` | `eee.skp` | 5168532 | `2a32410eba1a2d8f11b9eae3750a59851bb42650a1cc464b4911bf3ed85c5e17` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-lumion7` | `lumion7.skp` | 7953540 | `f1fca63d1097fa417898e3e43f8636ed48f7d0882c6b45440ac7bd672687ac6c` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-render` | `render.skp` | 16851480 | `347b549689a8cd3cd2b4c21ceb2991e5ea76b0fa23295eba9b6023f1c3817bd4` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-untitled` | `Untitled.skp` | 12446048 | `ec4e4667ab298b80257bfbd0bbfad64c95ec6f4a996cf33c0ec56e4eb773f98e` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-osama-al-turki-rvt` | `اسامة التركي.rvt` | 6823936 | `51bccd495f714d157fa4338037b05d048d1b0df9045dc35163bf63fdd8854f2b` | Drive size/MD5 matched; OLE compound-file signature only; Revit not run |
+| `personal-al-jadid` | `الجديد.skp` | 1961629 | `4ee0e1d5e268f59db405f16893f31f49b02621b1fd4d8edcb4dc56af7acd8970` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-al-shaibani` | `الشيباني.skp` | 808294 | `bbf2346248ed60767b9d89a56d32a7d57ed35dcb7d45eb11e64972393633f8aa` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-al-ghaseel-rvt` | `الغسيل.rvt` | 15585280 | `e8be9ad70bc45da430062e6a02fa0bf2da9b3276d7380a605780582fa3a86e01` | Drive size/MD5 matched; OLE compound-file signature only; Revit not run |
+| `personal-al-wajhat-kharijiya` | `الواجهات الخارحية.skp` | 557784 | `27ebb246fb1c14657e3a13a29dcb071d621e758503cca03f201b81fc2bcf4127` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-al-wajha` | `الواجهة.skp` | 5675930 | `4eeeee4ae8a0a9ebc572364c9378b15b0a17395d93b2d31d749f0b31c55e66c9` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-malayzia-station` | `محطة ماليزيا.skp` | 3052474 | `afa45c36870c773642c7880976e56857d4f78a5199439a56c73ae46b4475cc3c` | Drive size/MD5 matched; SKP signature, GSketch info/cutlist, and PDF passed |
+| `personal-al-mustashfa-ahsani-rvt` | `مشرروع المستشفى الاحساني.rvt` | 19992576 | `38e7758169885bf0c3f8d0b80523946ebac277b529f4b08fbb8ff1768ab9fa75` | Drive size/MD5 matched; OLE compound-file signature only; Revit not run |
+| private image | `screenshots/الغسيل.jpg` | 1860201 | `c0b639cbdd00043d9f6777b55a6b44b5165e58bfa24581bc386ca22b30661916` | Drive size/MD5 matched; JPEG inspected; project relationship unconfirmed |
+
+`222 (2).skp` is not byte-identical to `personal-222` or `personal-222-copy-1`; its possible relationship to either is unconfirmed. The filename `الغسيل.jpg` does not establish its relationship to `الغسيل.rvt` or any other project. No per-file project category or completeness status was inferred from filenames.
+
+### Final-batch GSketch smoke checks
+
+GSketch 0.1.50 successfully parsed all ten new SKP files with `info --json` and `cutlist --json`, and each produced a one-page scaled PDF drawing. Raw JSON, PDFs, raster previews, and temporary exports remain in `/tmp/odaina-final-intake/`, outside Git. These checks do not establish SketchUp import, visual completeness, or approved expected output.
+
+| Asset | Faces reported by GSketch | Groups | Cut-list rows | Scenes | PDF drawing |
+|---|---:|---:|---:|---:|---|
+| `personal-222-copy-2` | 8194 | 38 | 19 | 0 | 1 page |
+| `personal-eee` | 295644 | 27 | 17 | 0 | 1 page |
+| `personal-lumion7` | 82086 | 2 | 8 | 0 | 1 page |
+| `personal-render` | 201267 | 142 | 130 | 0 | 1 page |
+| `personal-untitled` | 19530 | 30 | 12 | 0 | 1 page |
+| `personal-al-jadid` | 29028 | 7 | 9 | 0 | 1 page |
+| `personal-al-shaibani` | 12241 | 1 | 16 | 0 | 1 page |
+| `personal-al-wajhat-kharijiya` | 13942 | 7 | 12 | 0 | 1 page |
+| `personal-al-wajha` | 27526 | 66 | 34 | 6 | 1 page |
+| `personal-malayzia-station` | 6198 | 55 | 28 | 0 | 1 page |
+
+GSketch `info.faces` must not be equated with Assimp triangle counts. The preview drawings show some distant, sparse, or visually incomplete layouts; no file was rejected solely on this preliminary rendering. All final-batch files remain **pending project-owner review of visual completeness and approved expectations**. The three RVT files were not imported in Revit, and no IFC export or Revit version verification was run.
 
 ## Additional non-GUI checks
 
@@ -109,11 +153,12 @@ The complete method, converter versions, normalization, tables, and limitations 
 - The owner-confirmed Arabic block names **المستشفى** and **الفيلا الكلاسيك** were not found in the tested GSketch JSON or in UTF-8/UTF-16LE/UTF-16BE byte searches of the original SKP, roundtrip `.gsk`, and PDF files. Compression or encoding may explain this; it does not disprove the owner-confirmed metadata, but the names were not independently verified. The confirmed names were also not found in the tested GLB node/mesh/material name fields.
 - Neither GSketch `info` JSON contained an SKP version field. File versions remain **unconfirmed**. The owner reports opening and saving both SKPs in SketchUp 2024 and SketchUp 2022 without reported visible changes. This is an owner-reported compatibility observation, not verified file-version metadata or independent losslessness evidence; the agent has not independently run SketchUp. SketchUp's versionless SKP behavior means that opening in both versions and the absence of a previous-version prompt do not identify the creation version.
 - Owner-reported Windows check (2026-12-28): both SKP files opened in the owner's Windows GSketch 0.1.50, with slight visual distortion reported. This is an owner observation, not an independent geometry or visual-fidelity verification; it reinforces that lossless import remains unproven.
-- **verification-deferred — independent visual/name inspection:** 12 owner-supplied screenshots have been received and inspected, but they are source-application references and UI-version evidence, not independent GLB-viewer proof. The environment has no `DISPLAY`/Wayland route, and Xvfb/xauth could not be installed because the Debian repositories were unreachable. **Owner:** م. بلال فضل — Arch. Bilal Fadhl. For a meaningful comparison, provide any additional close-ups and use the same camera view in SketchUp and an independent GLB viewer, recording only a non-sensitive result. This deferred item does not pass visual verification or G0.
+- **verification-deferred — independent visual/name inspection:** 13 owner-supplied images have been received and inspected (12 earlier screenshots plus `الغسيل.jpg`), but they are source-application references and UI-version evidence, not independent GLB-viewer proof. The environment has no `DISPLAY`/Wayland route, and Xvfb/xauth could not be installed because the Debian repositories were unreachable. **Owner:** م. بلال فضل — Arch. Bilal Fadhl. For a meaningful comparison, provide any additional close-ups and use the same camera view in SketchUp and an independent GLB viewer, recording only a non-sensitive result. This deferred item does not pass visual verification or G0.
+- The three final-batch RVT files received only OLE signature and integrity checks. Revit import, file-version verification, IFC export, and IFC validation remain unrun; they must not be claimed as completed.
 - Source/permission records remain in `docs/execution/corpus-intake.csv`; usage is restricted to private testing. Public distribution requires separate rights review. The GLB files are derived private-test assets and need source, conversion-tool/settings, and rights metadata before any broader use.
 
 ## Next verification
 
-Continue with the remaining uploads as they arrive; the latest Drive inventory still contained 29 files and had not shown the remaining projects. For each new file, download privately, verify Drive size/MD5 and local SHA-256, run lightweight GSketch/info checks, and add screenshot, source/rights, conversion, and completion metadata as available. Confirm per-project name/category and incomplete/rejected-client-concept status; do not infer these from filenames. `222 (1).skp` needs owner confirmation if it is a version of `personal-222`; no additional old/new SKP request is needed now.
+The owner reports that the upload is complete; proceed with per-project review rather than requesting more uploads now. Confirm each project's name/category, native/derived relationships, and incomplete/rejected-client-concept status; do not infer these from filenames. `222 (1).skp` and `222 (2).skp` need owner confirmation if they are versions of `personal-222`; their distinct hashes do not by themselves prove independent projects.
 
-For Revit, provide the RVT original and an IFC export with its version/setup; for other applications, provide the native file, screenshot, and conversion metadata. Obtain the owner GLB converter/version/settings and any additional close-ups, then compare the same camera view in SketchUp and an independent GLB viewer and record a non-sensitive result. Follow `docs/execution/corpus-format-intake.md` and `docs/execution/corpus-format-study.md` for the preliminary route under owner review: native originals first, GLB/IFC as documented derived inputs, and no mandatory DAE/FBX/OBJ/BLEND conversion on these probes. Continue with approved expectations, reference packs, and sample Manifests only after the required inputs are complete. Incomplete files and rejected client concepts must not automatically become approved expected-output references. AGT-0.04 and G0 remain incomplete.
+For Revit, provide the RVT original and an IFC export with its version/setup, then run the appropriate import/validation checks; for other applications, provide the native file, screenshot, and conversion metadata. Obtain the owner GLB converter/version/settings and any additional close-ups, then compare the same camera view in SketchUp and an independent GLB viewer and record a non-sensitive result. Future candidate sources may be self-drawn or open-source projects, preferably globally famous projects or historical buildings from Taiz for project naming; these are candidate sources only and require the same source, license, and rights review. Follow `docs/execution/corpus-format-intake.md` and `docs/execution/corpus-format-study.md` for the preliminary route under owner review: native originals first, GLB/IFC as documented derived inputs, and no mandatory DAE/FBX/OBJ/BLEND conversion on these probes. Continue with approved expectations, reference packs, and sample Manifests only after the required inputs are complete. Incomplete files and rejected client concepts must not automatically become approved expected-output references. AGT-0.04 and G0 remain incomplete.

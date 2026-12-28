@@ -18,7 +18,7 @@ Validate local private files and calculate SHA-256 fingerprints:
 python scripts/validate_corpus_intake.py docs/execution/corpus-intake.csv --assets-dir corpus/private
 ```
 
-The 11 registered private-test SKP fingerprints (two initial files plus nine newly arrived files) and two derived GLB fingerprints, verification limits, and GLB structural comparison are recorded in `docs/execution/corpus-private-verification.md`. The nine new files are pending project classification, visual-completeness review, and approved expectations; uploads were ongoing at the latest inventory. GSketch parse/export/PDF checks are not SketchUp import or pixel-level visual-fidelity tests.
+The 26 registered private-test model fingerprints (21 SKP, three RVT, and two derived GLB) and 13 private images, verification limits, and GLB structural comparison are recorded in `docs/execution/corpus-private-verification.md`. The owner reports that the upload is complete, but all files remain pending project classification, visual-completeness review, and approved expectations. GSketch parse/export/PDF checks are not SketchUp import or pixel-level visual-fidelity tests; RVT signature checks are not Revit import verification.
 
 Follow `docs/execution/corpus-format-intake.md` for new uploads: preserve the native original, add an application screenshot, and register GLB/IFC derivatives separately with conversion and rights metadata. The two-sample results in `docs/execution/corpus-format-study.md` keep DAE/FBX/OBJ/BLEND optional rather than mandatory intermediates; Blender is not a required intake format. Use one intake row per physical file and link derived/reference files in `notes`.
 

@@ -25,7 +25,7 @@ If conversion into another application is needed, the study recommends preferrin
 
 ## Upload set for each block
 
-For the initial two samples, the 12 owner-supplied screenshots have already been received and inspected. Four UI captures show SketchUp application versions `24.0.553` and `22.0.354`; they do not establish SKP creation versions. Eight viewport captures are source references, not independent GLB-viewer evidence. The nine newly arrived SKP files do not yet have their own screenshots registered. For each new sample, use the following set:
+For the initial two samples, 12 owner-supplied screenshots have already been received and inspected. Four UI captures show SketchUp application versions `24.0.553` and `22.0.354`; they do not establish SKP creation versions. Eight viewport captures are source references, not independent GLB-viewer evidence. The earlier nine SKP files and final ten SKP files do not yet have complete per-project screenshot sets registered; the final batch also includes `الغسيل.jpg`, whose project relationship is unconfirmed. For each new sample, use the following set:
 
 For a SketchUp block, upload:
 
