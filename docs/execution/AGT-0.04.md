@@ -4,7 +4,7 @@
 - **PR:** https://github.com/bifa90/Odaina-Render/pull/8
 - **Branch:** `arena/8d700940-odaina-render`
 - **Workflow:** Cumulative phase PR per `ADR-W-01`
-- **Status:** In Progress — private Drive test folder created; owner will add project assets; public distribution requires separate rights review
+- **Status:** In Progress — private Drive test folder created; two personal test assets registered; remaining Corpus/rights work and public-distribution review pending
 
 ## Scope
 
@@ -30,10 +30,10 @@ Build a 20–50 sample architectural/interior Corpus with expectations, referenc
 - Private assets can be hashed locally with `--assets-dir corpus/private`; optional `sha256` and `size_bytes` columns detect mismatches, and private media remains ignored by Git.
 - Two personal SKP files (`222.skp` and `2222.skp`) are registered for private testing; block names are confirmed, but versions remain unconfirmed (owner reports SketchUp 2024 and no previous-version prompt).
 - Metadata-only validation is included in CI. Local SHA-256/size checks, Drive size/MD5 integrity checks, and lightweight signature smoke checks passed for both files; see `docs/execution/corpus-private-verification.md`.
-- GSketch 0.1.50 parsed both SKP files with `info --json`, exported scratch `.gsk` models successfully, and re-read them successfully. Aggregate face/group/cut-list metrics matched between the original and roundtrip results; this is not SketchUp import or visual-fidelity verification.
-- No private media, raw GSketch JSON, or scratch `.gsk` files were copied into the repository; no product code was added.
-- SketchUp import, visual/name verification, and original SKP version verification remain pending. GSketch did not independently confirm the Arabic block names or expose an SKP version field.
+- GSketch 0.1.50 parsed both SKP files with `info --json`, exported and re-read scratch `.gsk` models successfully, produced exactly matching cutlist JSON, and generated one-page PDFs whose differing content stream matched after scratch-filename normalization. These checks are not SketchUp import or pixel-perfect visual-fidelity verification.
+- No private media, raw GSketch JSON, PDF, or scratch `.gsk` files were copied into the repository; no product code was added.
+- **verification-deferred:** GUI screenshot/name inspection requires `DISPLAY`/Wayland; Xvfb/xauth were unavailable because Debian repositories were unreachable. **Owner:** م. بلال فضل — Arch. Bilal Fadhl. **Next step:** run the GUI check on a display-equipped machine and record a non-sensitive result. SketchUp import and original SKP version verification also remain pending; GSketch did not independently confirm the Arabic block names or expose an SKP version field. See `docs/execution/corpus-private-verification.md`.
 
 ## Next input
 
-Review the GSketch results and complete any required GUI name/visual checks and SketchUp compatibility verification, recording actual file-version information and non-sensitive results. Add the remaining project assets with source/usage-rights metadata, then build the required expectations, reference packs, and Manifests. Do not claim AGT-0.04, G0, or public distribution until the acceptance criteria, rights review, and remaining Phase 0 gates are complete.
+Complete the deferred GUI name/visual check or an approved alternative, and record actual file-version information and non-sensitive results. Add the remaining project assets with source/usage-rights metadata, then build the required expectations, reference packs, and Manifests. Do not claim AGT-0.04, G0, or public distribution until the acceptance criteria, rights review, and remaining Phase 0 gates are complete.

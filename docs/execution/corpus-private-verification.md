@@ -26,13 +26,23 @@ For each original SKP, `gsketch info <file> --json` exited successfully. `gsketc
 
 Raw JSON, exported `.gsk` files, dimensions, names, and other project details were kept in temporary storage outside Git. Rechecking the original files after export produced the same SHA-256 fingerprints.
 
+## Additional non-GUI checks
+
+For both original and roundtrip models, `gsketch cutlist ... --json` exited successfully and the parsed JSON was exactly equal. PDF export also exited successfully for both versions of each model; each PDF had a valid header/EOF and one page. The differing PDF page-content stream matched after normalizing the scratch `-roundtrip` filename suffix, and the streams also matched after removing text objects. The PDFs were not byte-identical because of that embedded scratch filename; this is not a pixel-level screenshot comparison.
+
+| Asset | Cutlist JSON original vs roundtrip | PDF pages original / roundtrip | PDF content-stream comparison |
+|---|---|---:|---|
+| `personal-222` | Exact match | 1 / 1 | Matched after scratch-filename normalization |
+| `personal-2222` | Exact match | 1 / 1 | Matched after scratch-filename normalization |
+
 ## Verification limits
 
-- GSketch is an independent application, not SketchUp. Successful GSketch parsing and `.gsk` export verify that GSketch can read and re-export these files; they do **not** prove SketchUp import, visual fidelity, or lossless geometry.
-- The owner-confirmed Arabic block names **المستشفى** and **الفيلا الكلاسيك** were not found as strings in the GSketch `info` JSON, including after Unicode normalization. This does not disprove the owner-confirmed metadata, but GSketch did not independently verify those names; GUI/name inspection remains if required.
+- GSketch is an independent application, not SketchUp. Successful GSketch parsing, `.gsk` export, cutlist comparison, and PDF generation verify GSketch interoperability; they do **not** prove SketchUp import, lossless geometry, or pixel-perfect visual fidelity.
+- The owner-confirmed Arabic block names **المستشفى** and **الفيلا الكلاسيك** were not found in the tested GSketch JSON or in UTF-8/UTF-16LE/UTF-16BE byte searches of the original SKP, roundtrip `.gsk`, and PDF files. Compression or encoding may explain this; it does not disprove the owner-confirmed metadata, but the names were not independently verified.
 - Neither GSketch `info` JSON contained an SKP version field. File versions remain **unconfirmed**. The owner-reported SketchUp 2024 installation and absence of a previous-version prompt are observations, not verified file-version metadata.
+- **verification-deferred — GUI screenshot and name inspection:** the environment has no `DISPLAY` or Wayland display, and Xvfb/xauth could not be installed because the Debian repositories were unreachable. **Owner:** م. بلال فضل — Arch. Bilal Fadhl. **Next step:** run the GSketch GUI/screenshot check on a machine with a display and record only a non-sensitive result. This deferred item does not pass visual verification or G0.
 - Source/permission records remain in `docs/execution/corpus-intake.csv`; usage is restricted to private testing. Public distribution requires separate rights review.
 
 ## Next verification
 
-If name or visual verification is required, inspect the models in the GSketch GUI and record only non-sensitive results, or perform a separate approved visual/geometry comparison. A Blender/GLB conversion is not needed for the successful GSketch parse check and would be a separate interoperability path. Continue with approved expectations, reference packs, and sample Manifests only after the required inputs are complete. AGT-0.04 and G0 remain incomplete.
+Complete the deferred GUI name/visual check or obtain an approved alternative, and record actual file-version information if available. A Blender/GLB conversion is not needed for the successful GSketch parse/cutlist/PDF checks and would be a separate interoperability path. Continue with approved expectations, reference packs, and sample Manifests only after the required inputs are complete. AGT-0.04 and G0 remain incomplete.

@@ -18,6 +18,6 @@ Validate local private files and calculate SHA-256 fingerprints:
 python scripts/validate_corpus_intake.py docs/execution/corpus-intake.csv --assets-dir corpus/private
 ```
 
-The two current private-test fingerprints and verification limits are recorded in `docs/execution/corpus-private-verification.md`. GSketch parse/export checks are not SketchUp import or visual-fidelity tests.
+The two current private-test fingerprints and verification limits are recorded in `docs/execution/corpus-private-verification.md`. GSketch parse/export/PDF checks are not SketchUp import or pixel-level visual-fidelity tests.
 
 The project logo is pending from Arch. Bilal Fadhl in SVG format. Public distribution requires a separate rights review.
