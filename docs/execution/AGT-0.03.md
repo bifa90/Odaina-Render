@@ -39,5 +39,5 @@ Inventory current Rust, GitHub Actions, Python, workspace crates, and assets; re
 
 ## Next steps
 
-1. AGT-0.04 still requires Corpus assets with source and usage rights; do not start it until those inputs are available.
+1. AGT-0.04 private Drive testing is authorized; each asset still requires source/usage-rights metadata, and public distribution requires a separate rights review.
 2. Complete the remaining Phase 0 gates before merging the cumulative PR; merging occurs only at phase end.

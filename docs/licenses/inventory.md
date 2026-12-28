@@ -25,6 +25,10 @@ This resolves `B-01` only. G0 remains pending the other Phase 0 requirements, an
 
 License text source: `https://github.com/github/choosealicense.com` (`_licenses/mit.txt` and `_licenses/apache-2.0.txt`).
 
+Developer/attribution: **Arch. Bilal Fadhl (م. بلال فضل)**, with AI assistance. The project logo is pending in SVG format; no logo asset is included yet.
+
+Private Drive assets are authorized for private testing only. Each asset still requires a source and usage-rights record; public distribution requires a separate rights review.
+
 ## GPL/AGPL policy
 
 - No GPL/AGPL dependency is currently present.

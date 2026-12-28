@@ -4,7 +4,7 @@
 - **PR:** https://github.com/bifa90/Odaina-Render/pull/8
 - **Branch:** `arena/8d700940-odaina-render`
 - **Workflow:** Cumulative phase PR per `ADR-W-01`
-- **Status:** Pending Input — no Corpus implementation started; assets and usage rights are required
+- **Status:** In Progress — private Drive test folder created; owner will add project assets; public distribution requires separate rights review
 
 ## Scope
 
@@ -20,13 +20,15 @@ Build a 20–50 sample architectural/interior Corpus with expectations, referenc
 ## Dependencies
 
 - `B-01` is resolved by the confirmed `MIT OR Apache-2.0` license and root `LICENSE`.
-- Corpus assets with clear sources and usage rights are required before implementation.
+- The owner authorized a private Drive test folder and will add project assets there.
+- Source and usage rights must be recorded for every asset; public distribution requires a separate rights review.
 
 ## Verification
 
-- Task setup only; no Corpus assets or product code were added.
+- Private Drive test folder created with intake instructions and a blank rights template.
+- No private media was copied into the repository; no product code was added.
 - Implementation verification has not started.
 
 ## Next input
 
-Provide the Corpus assets or their source locations and usage-rights information. Do not start implementation or claim G0 until these inputs and the remaining Phase 0 gates are available.
+Add project assets to the private Drive test folder and provide source/usage-rights metadata. Do not claim G0 or public distribution until these inputs, the rights review, and the remaining Phase 0 gates are complete.

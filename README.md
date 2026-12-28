@@ -1,5 +1,9 @@
 # Odaina-Render
 
+**المطور:** م. بلال فضل — Arch. Bilal Fadhl (بمساعدة الذكاء الصناعي).
+
+**الشعار:** سيُضاف لاحقًا بصيغة SVG.
+
 ## الوثائق التنفيذية
 
 - [الخطة النهائية — Agent Execution Plan Final v1.2](odaina_render_agent_execution_plan_final.md)
@@ -11,4 +15,6 @@
 
 - [سجل AGT-0.02](docs/execution/AGT-0.02.md)
 - [سجل AGT-0.03 وB-01](docs/execution/AGT-0.03.md)
-- [سجل AGT-0.04 — Pending Input](docs/execution/AGT-0.04.md)
+- [سجل AGT-0.04 — Private test intake](docs/execution/AGT-0.04.md)
+- [سجل المطور والشعار](AUTHORS.md)
+- [قالب إدخال أصول Corpus](docs/execution/corpus-intake-template.md)
