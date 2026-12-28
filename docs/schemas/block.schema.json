@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "block.schema.json",
+  "title": "Odaina block — draft",
+  "type": "object",
+  "required": ["id", "dims_m", "origin", "coordinate_space", "category", "material_slots", "license", "thumbnail", "lod_policy"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "dims_m": {
+      "type": "object",
+      "required": ["W", "D", "H"],
+      "properties": {
+        "W": { "type": "number", "exclusiveMinimum": 0 },
+        "D": { "type": "number", "exclusiveMinimum": 0 },
+        "H": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "origin": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "coordinate_space": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "material_slots": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "license": { "type": "string", "minLength": 1 },
+    "thumbnail": { "type": "string", "minLength": 1 },
+    "lod_policy": { "type": "string", "minLength": 1 },
+    "clearance_hint": { "type": "string" }
+  },
+  "additionalProperties": false
+}
