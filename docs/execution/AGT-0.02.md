@@ -1,9 +1,10 @@
 # AGT-0.02 — Approve final ADRs and freeze initial schemas
 
 - **Issue:** https://github.com/bifa90/Odaina-Render/issues/5
-- **PR:** pending creation from `arena/28432f5a-odaina-render`
+- **PR:** https://github.com/bifa90/Odaina-Render/pull/6
+- **Branch:** `arena/28432f5a-odaina-render`
 - **Dependency:** PR #2 / AGT-0.01 merged into `main`
-- **Status:** In Progress — current-branch CI pending; user ADR/schema approval required
+- **Status:** In Review — CI green; user ADR/schema approval required
 
 ## Prepared inputs
 
@@ -21,13 +22,15 @@
 - [ ] ADR-F-01…13 reviewed and accepted or changed explicitly by the user.
 - [ ] Accepted ADRs are dated and signed; none are merely suspended.
 - [ ] Initial schemas reviewed and frozen.
-- [ ] JSON syntax/top-level validation passes on Windows and Ubuntu for this branch.
+- [x] JSON syntax/top-level validation passes on Windows and Ubuntu for this branch.
 - [ ] G0 remains blocked until all Phase 0 gates pass.
 
 ## Verification
 
 - Local `python3 scripts/validate_json.py`: six JSON documents passed.
-- Current-branch CI: pending push and workflow run.
+- PR CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52267168317
+- Push CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52267151612
+- `ubuntu-latest` and `windows-latest`: JSON validation, formatting, clippy, and workspace tests passed.
 - Full JSON Schema semantic validation and ADR approval remain user review items; no self-approval is claimed.
 
 ## Next agent steps after user approval
