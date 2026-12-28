@@ -2,7 +2,7 @@
 
 **AGT-0.03 — 2026-12-28**
 
-**Status:** Blocked — `B-01` project-license confirmation required
+**Status:** `B-01` resolved — owner confirmed `MIT OR Apache-2.0` and root `LICENSE` added; G0 remains pending other Phase 0 gates
 
 ## Inventory
 
@@ -17,9 +17,13 @@
 
 No model, font, image, or other media asset is added by this task. The uploaded reference image is not in the repository and must have source/rights registered before use in Corpus.
 
-## Project license — B-01 Blocker
+## Project license — B-01 resolved
 
-`Cargo.toml` declares `license = "MIT OR Apache-2.0"` at workspace level, but the repository has no root `LICENSE` file. The repository owner must confirm the project license and add the corresponding license text(s) before G0 or public distribution. The agent has not chosen or changed the project license.
+The repository owner confirmed `MIT OR Apache-2.0` on 2026-12-28. Root `LICENSE` now contains the full MIT and Apache License 2.0 texts and the dual-license notice. `Cargo.toml` remains `license = "MIT OR Apache-2.0"` at workspace level, matching the confirmed choice.
+
+This resolves `B-01` only. G0 remains pending the other Phase 0 requirements, and no product phase is authorized by this change.
+
+License text source: `https://github.com/github/choosealicense.com` (`_licenses/mit.txt` and `_licenses/apache-2.0.txt`).
 
 ## GPL/AGPL policy
 
@@ -35,5 +39,5 @@ No model, font, image, or other media asset is added by this task. The uploaded 
 
 ## Next inputs
 
-- Owner decision and license text for `B-01`.
 - Corpus assets with source and usage rights for AGT-0.04.
+- Remaining Phase 0 evidence and gates; merging the cumulative PR remains conditional on G0 and no open Blocker.

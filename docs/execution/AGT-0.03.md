@@ -4,7 +4,7 @@
 - **PR:** https://github.com/bifa90/Odaina-Render/pull/8
 - **Branch:** `arena/8d700940-odaina-render`
 - **Workflow:** Cumulative phase PR per `ADR-W-01`
-- **Status:** Blocked — `B-01` project-license confirmation required; CI green
+- **Status:** `B-01` resolved — owner confirmed `MIT OR Apache-2.0` and root `LICENSE` added; G0 remains pending
 
 ## Scope
 
@@ -16,12 +16,13 @@ Inventory current Rust, GitHub Actions, Python, workspace crates, and assets; re
 - [x] No GPL/AGPL dependency is present; future introduction is a Blocker.
 - [x] FFmpeg is not bundled/linked/invoked; future use requires isolated process + ADR or replacement.
 - [x] CI passes on Windows and Ubuntu.
-- [ ] Repository owner confirms project license and adds root license text(s).
-- [ ] No unresolved license conflict remains for G0.
+- [x] Repository owner confirmed `MIT OR Apache-2.0`; root `LICENSE` includes both license texts.
+- [x] No unresolved license conflict remains in the current repository inventory for G0; other G0 gates remain separate.
 
-## Blocker
+## License blocker resolution
 
-- **B-01:** `Cargo.toml` declares `MIT OR Apache-2.0`, but no root `LICENSE` file exists. Owner confirmation and license text are required before G0/public distribution.
+- **B-01 (resolved 2026-12-28):** The owner confirmed `MIT OR Apache-2.0`; root `LICENSE` now contains the MIT and Apache License 2.0 texts, matching `Cargo.toml`.
+- **G0:** remains unpassed because other Phase 0 gates are incomplete. This resolution does not authorize product work or phase merging.
 
 ## Verification
 
@@ -33,8 +34,8 @@ Inventory current Rust, GitHub Actions, Python, workspace crates, and assets; re
 - `ubuntu-latest` and `windows-latest`: JSON syntax/structure, formatting, clippy, and workspace tests passed.
 - No product code or media assets were added.
 
-## Next steps after owner decision
+## Next steps
 
-1. Add the confirmed root license text(s) and update the inventory.
-2. Run CI and record evidence.
-3. Proceed to AGT-0.04 only after the license blocker is resolved; Corpus assets also require source/rights.
+1. Record the latest CI evidence for the root `LICENSE` change in PR #8.
+2. AGT-0.04 still requires Corpus assets with source and usage rights; do not start it until those inputs are available.
+3. Complete the remaining Phase 0 gates before merging the cumulative PR; merging occurs only at phase end.
