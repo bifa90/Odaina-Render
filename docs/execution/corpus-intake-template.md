@@ -15,9 +15,11 @@ For every asset, record:
 | Attribution | Required credit text, if any |
 | Privacy | Open or private |
 | Notes | Limitations, modifications, or related files |
+| Fingerprint and size | Optional CSV columns `sha256` and `size_bytes`; checked when local files are available |
 
 Rules:
 
 - Do not copy private media into the repository; use fingerprints/results only.
+- Metadata-only validation does not read or import the asset; record import/content verification separately.
 - Public distribution requires a separate rights review.
 - The project logo is pending from Arch. Bilal Fadhl in SVG format; do not substitute another logo.

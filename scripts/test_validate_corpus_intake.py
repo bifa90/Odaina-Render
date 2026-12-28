@@ -7,7 +7,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validate_corpus_intake import IntakeError, REQUIRED_FIELDS, validate_intake
+from validate_corpus_intake import (
+    IntakeError,
+    OPTIONAL_FIELDS,
+    REQUIRED_FIELDS,
+    validate_intake,
+)
 
 
 def make_row(**overrides):
@@ -28,9 +33,9 @@ def make_row(**overrides):
     return row
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, fieldnames=None):
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=REQUIRED_FIELDS)
+        writer = csv.DictWriter(handle, fieldnames=fieldnames or REQUIRED_FIELDS)
         writer.writeheader()
         writer.writerows(rows)
 
@@ -50,6 +55,75 @@ class CorpusIntakeTests(unittest.TestCase):
             write_csv(path, [make_row()])
             records = validate_intake(path, assets_dir=root)
             self.assertEqual(records[0]["sha256"], hashlib.sha256(b"test").hexdigest())
+
+    def test_checks_expected_fingerprint_and_size(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            payload = b"test"
+            (root / "asset.glb").write_bytes(payload)
+            path = root / "intake.csv"
+            expected_hash = hashlib.sha256(payload).hexdigest()
+            write_csv(
+                path,
+                [make_row(sha256=expected_hash, size_bytes=str(len(payload)))],
+                fieldnames=REQUIRED_FIELDS + OPTIONAL_FIELDS,
+            )
+
+            metadata = validate_intake(path, metadata_only=True)
+            self.assertEqual(metadata[0]["sha256"], expected_hash)
+            self.assertEqual(metadata[0]["size_bytes"], len(payload))
+
+            records = validate_intake(path, assets_dir=root)
+            self.assertEqual(records[0]["sha256"], expected_hash)
+            self.assertEqual(records[0]["size_bytes"], len(payload))
+
+    def test_rejects_invalid_fingerprint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "intake.csv"
+            write_csv(
+                path,
+                [make_row(sha256="not-a-hash")],
+                fieldnames=REQUIRED_FIELDS + OPTIONAL_FIELDS,
+            )
+            with self.assertRaisesRegex(IntakeError, "sha256 must be 64"):
+                validate_intake(path, metadata_only=True)
+
+    def test_rejects_invalid_size(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "intake.csv"
+            write_csv(
+                path,
+                [make_row(size_bytes="1.5")],
+                fieldnames=REQUIRED_FIELDS + OPTIONAL_FIELDS,
+            )
+            with self.assertRaisesRegex(IntakeError, "size_bytes must be"):
+                validate_intake(path, metadata_only=True)
+
+    def test_rejects_fingerprint_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "asset.glb").write_bytes(b"test")
+            path = root / "intake.csv"
+            write_csv(
+                path,
+                [make_row(sha256="0" * 64)],
+                fieldnames=REQUIRED_FIELDS + OPTIONAL_FIELDS,
+            )
+            with self.assertRaisesRegex(IntakeError, "sha256 mismatch"):
+                validate_intake(path, assets_dir=root)
+
+    def test_rejects_size_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "asset.glb").write_bytes(b"test")
+            path = root / "intake.csv"
+            write_csv(
+                path,
+                [make_row(size_bytes="99")],
+                fieldnames=REQUIRED_FIELDS + OPTIONAL_FIELDS,
+            )
+            with self.assertRaisesRegex(IntakeError, "size mismatch"):
+                validate_intake(path, assets_dir=root)
 
     def test_metadata_only(self):
         with tempfile.TemporaryDirectory() as tmp:

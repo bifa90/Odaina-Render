@@ -18,9 +18,12 @@ REQUIRED_FIELDS = [
     "private_or_open",
     "notes",
 ]
+OPTIONAL_FIELDS = ["sha256", "size_bytes"]
 USAGE_SCOPES = {"private test", "internal use", "public distribution"}
 PRIVACY_VALUES = {"private", "open"}
 ASSET_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+SHA256_PATTERN = re.compile(r"^[0-9a-fA-F]{64}$")
+SIZE_PATTERN = re.compile(r"^[0-9]+$")
 
 
 class IntakeError(ValueError):
@@ -32,7 +35,9 @@ def _text(value):
 
 
 def _validate_row(row, line_number):
-    record = {field: _text(row.get(field)) for field in REQUIRED_FIELDS}
+    record = {
+        field: _text(row.get(field)) for field in REQUIRED_FIELDS + OPTIONAL_FIELDS
+    }
     asset_id = record["asset_id"]
     file_name = record["file_name"]
 
@@ -48,6 +53,16 @@ def _validate_row(row, line_number):
         or Path(file_name).name != file_name
     ):
         raise IntakeError(f"line {line_number}: file_name must be a plain file name, not a path")
+
+    sha256 = record["sha256"].lower()
+    if sha256 and not SHA256_PATTERN.fullmatch(sha256):
+        raise IntakeError(f"line {line_number}: sha256 must be 64 hexadecimal characters")
+    record["sha256"] = sha256 or None
+
+    size_bytes = record["size_bytes"]
+    if size_bytes and not SIZE_PATTERN.fullmatch(size_bytes):
+        raise IntakeError(f"line {line_number}: size_bytes must be a non-negative integer")
+    record["size_bytes"] = int(size_bytes) if size_bytes else None
 
     for field in ("source_or_owner", "license_or_permission", "usage_scope", "private_or_open"):
         if not record[field]:
@@ -119,8 +134,11 @@ def validate_intake(csv_path, assets_dir=None, metadata_only=False):
 
     root = assets_dir.resolve() if assets_dir is not None else None
     for record in records:
-        record["sha256"] = None
+        expected_sha256 = record["sha256"]
+        expected_size = record["size_bytes"]
         if root is None:
+            # Metadata-only mode preserves declared fingerprints without claiming
+            # that the private asset was read or rehashed.
             continue
         candidate = (root / record["file_name"]).resolve()
         try:
@@ -129,7 +147,21 @@ def validate_intake(csv_path, assets_dir=None, metadata_only=False):
             raise IntakeError(f"asset path escapes assets directory: {record['file_name']}") from exc
         if not candidate.is_file():
             raise IntakeError(f"asset file not found: {candidate}")
-        record["sha256"] = _hash_file(candidate)
+
+        actual_size = candidate.stat().st_size
+        actual_sha256 = _hash_file(candidate)
+        if expected_sha256 is not None and actual_sha256 != expected_sha256:
+            raise IntakeError(
+                f"{record['asset_id']}: sha256 mismatch "
+                f"(expected {expected_sha256}, got {actual_sha256})"
+            )
+        if expected_size is not None and actual_size != expected_size:
+            raise IntakeError(
+                f"{record['asset_id']}: size mismatch "
+                f"(expected {expected_size}, got {actual_size})"
+            )
+        record["sha256"] = actual_sha256
+        record["size_bytes"] = actual_size
     return records
 
 
@@ -160,7 +192,11 @@ def main(argv=None):
         print("No assets registered; intake template is valid (0 assets)")
     for record in records:
         if record["sha256"]:
-            print(f"OK {record['asset_id']} {record['file_name']} sha256={record['sha256']}")
+            suffix = " (metadata only)" if args.metadata_only else ""
+            print(
+                f"OK {record['asset_id']} {record['file_name']} "
+                f"sha256={record['sha256']}{suffix}"
+            )
         else:
             print(f"OK {record['asset_id']} {record['file_name']} (metadata only)")
     print(f"Validated {len(records)} intake record(s)")
