@@ -1,9 +1,9 @@
 # AGT-0.03 — License inventory and GPL/AGPL/FFmpeg decision
 
 - **Issue:** https://github.com/bifa90/Odaina-Render/issues/7
-- **PR:** pending creation from `arena/8d700940-odaina-render`
+- **PR:** https://github.com/bifa90/Odaina-Render/pull/8
 - **Branch:** `arena/8d700940-odaina-render`
-- **Status:** Blocked — `B-01` project-license confirmation required
+- **Status:** Blocked — `B-01` project-license confirmation required; CI green
 
 ## Scope
 
@@ -14,6 +14,7 @@ Inventory current Rust, GitHub Actions, Python, workspace crates, and assets; re
 - [x] Inventory covers Rust, Actions, Python, and workspace crates.
 - [x] No GPL/AGPL dependency is present; future introduction is a Blocker.
 - [x] FFmpeg is not bundled/linked/invoked; future use requires isolated process + ADR or replacement.
+- [x] CI passes on Windows and Ubuntu.
 - [ ] Repository owner confirms project license and adds root license text(s).
 - [ ] No unresolved license conflict remains for G0.
 
@@ -24,7 +25,9 @@ Inventory current Rust, GitHub Actions, Python, workspace crates, and assets; re
 ## Verification
 
 - Inventory reviewed against current repository files and GitHub license metadata.
-- CI: pending push and workflow run.
+- PR CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52268612250
+- Push CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52268594094
+- `ubuntu-latest` and `windows-latest`: JSON syntax/structure, formatting, clippy, and workspace tests passed.
 - No product code or media assets were added.
 
 ## Next steps after owner decision
