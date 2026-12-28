@@ -1,6 +1,6 @@
 # Private Corpus verification — 2026-12-28
 
-Scope: two owner-declared personal project/student-lesson assets for **private testing only**. This is not a public-distribution rights review.
+Scope: two owner-declared personal project/student-lesson samples, plus derived GLB test assets, for **private testing only**. This is not a public-distribution rights review.
 
 ## Source fingerprints
 
@@ -35,15 +35,35 @@ For both original and roundtrip models, `gsketch cutlist ... --json` exited succ
 | `personal-222` | Exact match | 1 / 1 | Matched after scratch-filename normalization |
 | `personal-2222` | Exact match | 1 / 1 | Matched after scratch-filename normalization |
 
+## Owner-supplied GLB verification (2026-12-28)
+
+Two additional owner-supplied private Drive files, `222.glb` and `2222.glb`, were present when the Drive folder was checked. They were downloaded and moved to the ignored `corpus/private/` directory; no GLB media was added to Git. No SketchUp screenshot files were present in that folder at check time.
+
+| Asset | Size (bytes) | SHA-256 | Download integrity | glTF generator metadata |
+|---|---:|---|---|---|
+| `222.glb` | 10054924 | `9f586066d4f1fba339b7a19e122a33bf2f29931821b681739657b027ca2d41bd` | Size and MD5 matched Drive metadata | `SimLab GLTF` |
+| `2222.glb` | 3046376 | `cf71407a1276260cfceb53b47b5c8c2bb7b1896ebd7cab9ef447bf5e153f7fd7` | Size and MD5 matched Drive metadata | `SimLab GLTF` |
+
+The generator field identifies metadata only. The converter version, detailed export settings, and exact derivation from each SKP remain unconfirmed owner metadata. The npm `gltf-validator` 2.0.0-dev.3.10 reported **0 errors and 0 warnings** for both files. Informational findings were 9 for `222.glb` (empty nodes, non-power-of-two images, and degenerate-triangle notice) and 60 for `2222.glb` (the same categories); these are not visual-fidelity results.
+
+A direct glTF scene traversal applied node matrix/TRS transforms and compared the complete GLB scene bounds with GSketch's SKP-to-STL export after millimetre conversion and the axis normalization `(x, -z, y)`. This avoids relying on GSketch's own GLB importer for the comparison:
+
+| Asset | GLB scene triangles | SKP-derived STL facets | Triangle difference | Maximum absolute normalized bound difference |
+|---|---:|---:|---:|---:|
+| `222` | 73,841 | 73,184 | +657 (+0.90%) | 0.0156 mm |
+| `2222` | 731,510 | 726,022 | +5,488 (+0.76%) | 0.0037 mm |
+
+The bounds are close, but the triangle counts are not exact and the two exports are different representations. This is supportive structural evidence, **not** proof of lossless geometry, identical names/materials/scenes, or pixel-perfect visual fidelity. GSketch's own GLB info/export is not a reliable ground truth for these files: its GLB-to-STL outputs contained 66,645 and 29,589 facets respectively, so those outputs must not be used as visual-fidelity proof.
+
 ## Verification limits
 
-- GSketch is an independent application, not SketchUp. Successful GSketch parsing, `.gsk` export, cutlist comparison, and PDF generation verify GSketch interoperability; they do **not** prove SketchUp import, lossless geometry, or pixel-perfect visual fidelity.
-- The owner-confirmed Arabic block names **المستشفى** and **الفيلا الكلاسيك** were not found in the tested GSketch JSON or in UTF-8/UTF-16LE/UTF-16BE byte searches of the original SKP, roundtrip `.gsk`, and PDF files. Compression or encoding may explain this; it does not disprove the owner-confirmed metadata, but the names were not independently verified.
-- Neither GSketch `info` JSON contained an SKP version field. File versions remain **unconfirmed**. The owner-reported SketchUp 2024 installation and absence of a previous-version prompt are observations, not verified file-version metadata.
+- GSketch is an independent application, not SketchUp. Successful GSketch parsing, `.gsk` export, cutlist comparison, and PDF generation verify GSketch interoperability; they do **not** prove SketchUp import, lossless geometry, or pixel-perfect visual fidelity. The GLB findings above also do not pass visual verification.
+- The owner-confirmed Arabic block names **المستشفى** and **الفيلا الكلاسيك** were not found in the tested GSketch JSON or in UTF-8/UTF-16LE/UTF-16BE byte searches of the original SKP, roundtrip `.gsk`, and PDF files. Compression or encoding may explain this; it does not disprove the owner-confirmed metadata, but the names were not independently verified. The confirmed names were also not found in the tested GLB node/mesh/material name fields.
+- Neither GSketch `info` JSON contained an SKP version field. File versions remain **unconfirmed**. The owner reports opening and saving both SKPs in SketchUp 2024 and SketchUp 2022 without reported visible changes. This is an owner-reported compatibility observation, not verified file-version metadata or independent losslessness evidence; the agent has not independently run SketchUp. SketchUp's versionless SKP behavior means that opening in both versions and the absence of a previous-version prompt do not identify the creation version.
 - Owner-reported Windows check (2026-12-28): both SKP files opened in the owner's Windows GSketch 0.1.50, with slight visual distortion reported. This is an owner observation, not an independent geometry or visual-fidelity verification; it reinforces that lossless import remains unproven.
-- **verification-deferred — GUI screenshot and name inspection:** the environment has no `DISPLAY` or Wayland display, and Xvfb/xauth could not be installed because the Debian repositories were unreachable. **Owner:** م. بلال فضل — Arch. Bilal Fadhl. **Next step:** run the GSketch GUI/screenshot check on a machine with a display and record only a non-sensitive result. If distortion investigation is needed, an owner-supplied GLB may be used as a separate derived private-test asset with source, conversion-tool/settings, and rights metadata. This deferred item does not pass visual verification or G0.
-- Source/permission records remain in `docs/execution/corpus-intake.csv`; usage is restricted to private testing. Public distribution requires separate rights review.
+- **verification-deferred — GUI screenshot and name inspection:** the environment has no `DISPLAY` or Wayland display, and Xvfb/xauth could not be installed because the Debian repositories were unreachable. The owner offered SketchUp screenshots as an alternative; upload them privately and record only a non-sensitive result. **Owner:** م. بلال فضل — Arch. Bilal Fadhl. For a meaningful comparison, use the same camera view in the source application and an independent GLB viewer, plus a close-up of the distortion. This deferred item does not pass visual verification or G0.
+- Source/permission records remain in `docs/execution/corpus-intake.csv`; usage is restricted to private testing. Public distribution requires separate rights review. The GLB files are derived private-test assets and need source, conversion-tool/settings, and rights metadata before any broader use.
 
 ## Next verification
 
-Complete the deferred GUI name/visual check or obtain an approved alternative, and record actual file-version information if available. If the owner wants to investigate the reported distortion, a Blender/GLB conversion can provide a separate interoperability comparison, but it must include source, conversion-tool/settings, and usage-rights metadata and must not be treated as proof of losslessness. Continue with approved expectations, reference packs, and sample Manifests only after the required inputs are complete. AGT-0.04 and G0 remain incomplete.
+Upload private SketchUp full-view, close-up, and **Help > About SketchUp** screenshots, together with the original/native files for any additional formats. For Revit, provide the RVT original and an IFC export with its version/setup; for other applications, provide the native file, screenshot, and conversion metadata. Compare the same camera view in SketchUp and an independent GLB viewer and record a non-sensitive result. Follow `docs/execution/corpus-format-intake.md` for the format and screenshot intake route. Continue with approved expectations, reference packs, and sample Manifests only after the required inputs are complete. AGT-0.04 and G0 remain incomplete.

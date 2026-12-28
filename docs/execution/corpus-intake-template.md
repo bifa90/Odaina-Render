@@ -23,3 +23,9 @@ Rules:
 - Metadata-only validation does not read or import the asset; record import/content verification separately.
 - Public distribution requires a separate rights review.
 - The project logo is pending from Arch. Bilal Fadhl in SVG format; do not substitute another logo.
+
+## Format and screenshot route
+
+See `docs/execution/corpus-format-intake.md` for the selected private-test route. Keep the native original (`.skp`, `.rvt`, or another application's native file) unchanged and add a screenshot from inside that application. Use `.glb` as a documented derived comparison input, and use `.ifc` alongside `.rvt` for Revit. Blender/`.blend` is not a required intake format.
+
+Use one CSV row per physical file. For a derived model or screenshot, include `derived_from=<original asset_id>` or `reference_for=<asset_id>` in `notes`. Record converter/version/settings and rights for every derived file. Screenshots are private supporting evidence, not proof of geometry, version, or visual fidelity. Do not convert every block to every format during initial intake.
