@@ -11,3 +11,4 @@
 
 - [سجل AGT-0.02](docs/execution/AGT-0.02.md)
 - [سجل AGT-0.03 وB-01](docs/execution/AGT-0.03.md)
+- [سجل AGT-0.04 — Pending Input](docs/execution/AGT-0.04.md)
