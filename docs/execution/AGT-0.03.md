@@ -26,8 +26,10 @@ Inventory current Rust, GitHub Actions, Python, workspace crates, and assets; re
 ## Verification
 
 - Inventory reviewed against current repository files and GitHub license metadata.
-- PR CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52268612250
-- Push CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52268594094
+- Initial PR CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52268612250
+- Initial push CI run: https://github.com/bifa90/Odaina-Render/actions/runs/52268594094
+- Latest cumulative-workflow PR CI run at `7c3104e`: https://github.com/bifa90/Odaina-Render/actions/runs/52269657349
+- Latest cumulative-workflow push CI run at `7c3104e`: https://github.com/bifa90/Odaina-Render/actions/runs/52269649978
 - `ubuntu-latest` and `windows-latest`: JSON syntax/structure, formatting, clippy, and workspace tests passed.
 - No product code or media assets were added.
 
