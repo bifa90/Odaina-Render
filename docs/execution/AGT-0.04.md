@@ -28,8 +28,10 @@ Build a 20–50 sample architectural/interior Corpus with expectations, referenc
 - Private Drive test folder created with intake instructions and a blank rights template.
 - Added `scripts/validate_corpus_intake.py` with unit tests and CI metadata validation.
 - Private assets can be hashed locally with `--assets-dir corpus/private`; private media remains ignored by Git.
+- Two personal SKP files (`222.skp` and `2222.skp`) are registered for private testing; their names and versions remain unconfirmed.
+- Metadata-only validation is included in CI; local file hashing and content/import verification are pending.
 - No private media was copied into the repository; no product code was added.
-- Implementation verification has not started.
+- Corpus content/import verification has not started.
 
 ## Next input
 
