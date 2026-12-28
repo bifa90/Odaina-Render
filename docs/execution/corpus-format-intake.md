@@ -2,7 +2,7 @@
 
 Status: Phase 0 private-test guidance. This is not an AGT-0.04 completion claim, a G0 pass, or public-distribution rights clearance.
 
-The two-sample format study is recorded in [`corpus-format-study.md`](corpus-format-study.md). Its selected current route is: **native SKP/RVT originals and screenshots first; GLB only as a validated derived real-time candidate; IFC alongside RVT for Revit**. DAE, FBX, OBJ, and BLEND are not mandatory intermediates for this intake.
+The two-sample format study is recorded in [`corpus-format-study.md`](corpus-format-study.md). It supports a **preliminary recommendation for owner review**: **native SKP/RVT originals and screenshots first; GLB only as a validated derived real-time candidate; IFC alongside RVT for Revit**. DAE, FBX, OBJ, and BLEND are not recommended as mandatory intermediates on these probes. This is not an approved final format decision or an ADR change.
 
 ## Format decision
 
@@ -14,14 +14,14 @@ Preserve each original native file as the source of truth. Do not replace it wit
 | `.glb` / `.gltf` | Derived real-time/interoperability candidate, not a semantic master | Record the source-SKP/RVT fingerprint, converter/version/settings, and rights. Validate geometry completeness, materials, alpha, hierarchy, tags, scenes, and same-camera appearance before using it as an expected output. The current owner-supplied GLBs are comparison inputs only. |
 | `.ifc` | Interoperable BIM/source-exchange input, especially for Revit projects | Keep the Revit `.rvt` original when available and export IFC from Revit; record the IFC version, export setup, and export log. |
 | `.rvt` | Native Revit source | Useful as a source record, but it is not a substitute for IFC in the current Linux test environment. Do not claim a Revit import was run if it was not. |
-| `.dae` | Scratch COLLADA exchange candidate only in the current route | The two-sample study found close raw geometry to SKP STL, but GSketch DAE import/roundtrip lost facets and changed material/cut-list semantics. Do not use it as a primary format or mandatory GSketch intermediate; test the target application before any reuse. |
+| `.dae` | Scratch COLLADA exchange candidate only; not recommended as a mandatory intermediate on these probes | The two-sample study found close raw geometry to SKP STL, but the GSketch DAE import/export/roundtrip path lost facets and changed material/cut-list semantics. Test the target application before any reuse. |
 | `.fbx` / `.obj` | Optional derived geometry-exchange samples required later by ADR-F-08 | Register them as separate derived assets with source and conversion metadata. The tested FBX2glTF route produced zero images and glass `OPAQUE` with alpha `1.0`; OBJ/MTL can lose hierarchy, instances, metadata, and UV information. Neither is a semantic master. |
 | `.blend` | Optional Blender working file | Not a required intake format and not a replacement for the original SKP/RVT. No Blender route was verified here; if used, record the actual Blender version and avoid an unverified legacy-COLLADA route. |
 | `.png` / `.jpg` | Private visual reference | Keep screenshots private; repository records contain only non-sensitive fingerprints/results. PNG is preferred for lossless screenshots. |
 
 The v1 plan still includes SKP, IFC, glTF, FBX, and OBJ under ADR-F-08. It does **not** require converting every block to every format during initial intake. Start with the native original and its screenshots; add GLB or IFC when available or when a specific comparison needs them. FBX/OBJ/DAE/BLEND remain optional derived inputs, not a presumed lossless route.
 
-For conversion into another application, prefer that application's native glTF/IFC import/export or a documented direct-link add-in. Record the add-in name, version, and settings, then repeat geometry, material, visibility, name, and cut-list checks. No add-in was tested in this environment. **ADR-F-08 is unchanged:** reducing v1 to three primary formats or removing FBX/OBJ requires a separate ADR revision and explicit user approval.
+If conversion into another application is needed, the study recommends preferring that application's native glTF/IFC import/export or a documented direct-link add-in. Record the add-in name, version, and settings, then repeat geometry, material, visibility, name, and cut-list checks. No add-in was tested in this environment. **ADR-F-08 is unchanged:** reducing v1 to three primary formats or removing FBX/OBJ requires a separate ADR revision and explicit user approval.
 
 ## Upload set for each block
 
