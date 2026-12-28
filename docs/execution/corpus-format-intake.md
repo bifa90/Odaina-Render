@@ -2,6 +2,8 @@
 
 Status: Phase 0 private-test guidance. This is not an AGT-0.04 completion claim, a G0 pass, or public-distribution rights clearance.
 
+The two-sample format study is recorded in [`corpus-format-study.md`](corpus-format-study.md). Its selected current route is: **native SKP/RVT originals and screenshots first; GLB only as a validated derived real-time candidate; IFC alongside RVT for Revit**. DAE, FBX, OBJ, and BLEND are not mandatory intermediates for this intake.
+
 ## Format decision
 
 Preserve each original native file as the source of truth. Do not replace it with a converted model.
@@ -9,16 +11,21 @@ Preserve each original native file as the source of truth. Do not replace it wit
 | Format | Role in the private corpus | Required handling |
 |---|---|---|
 | `.skp` | Native SketchUp source and the preferred input for the current SketchUp samples | Keep the original unchanged; record the application version used for testing separately from the SKP file version. |
-| `.glb` / `.gltf` | Derived real-time/interoperability input and an independent geometry/visual comparison candidate | Record the source asset, converter, converter version/settings, and rights. GLB does not prove lossless import: triangulation, materials, hierarchy, tags, scenes, and instancing can change. |
+| `.glb` / `.gltf` | Derived real-time/interoperability candidate, not a semantic master | Record the source-SKP/RVT fingerprint, converter/version/settings, and rights. Validate geometry completeness, materials, alpha, hierarchy, tags, scenes, and same-camera appearance before using it as an expected output. The current owner-supplied GLBs are comparison inputs only. |
 | `.ifc` | Interoperable BIM/source-exchange input, especially for Revit projects | Keep the Revit `.rvt` original when available and export IFC from Revit; record the IFC version, export setup, and export log. |
 | `.rvt` | Native Revit source | Useful as a source record, but it is not a substitute for IFC in the current Linux test environment. Do not claim a Revit import was run if it was not. |
-| `.fbx` / `.obj` | Additional geometry-exchange samples required later by ADR-F-08 | Register them as separate derived assets with source and conversion metadata. OBJ/MTL and FBX can lose hierarchy, materials, instances, or metadata. |
-| `.blend` | Optional Blender working file | Not a required intake format and not a replacement for the original SKP/RVT. Blender is useful only when it is already part of a documented conversion route. |
+| `.dae` | Scratch COLLADA exchange candidate only in the current route | The two-sample study found close raw geometry to SKP STL, but GSketch DAE import/roundtrip lost facets and changed material/cut-list semantics. Do not use it as a primary format or mandatory GSketch intermediate; test the target application before any reuse. |
+| `.fbx` / `.obj` | Optional derived geometry-exchange samples required later by ADR-F-08 | Register them as separate derived assets with source and conversion metadata. The tested FBX2glTF route produced zero images and glass `OPAQUE` with alpha `1.0`; OBJ/MTL can lose hierarchy, instances, metadata, and UV information. Neither is a semantic master. |
+| `.blend` | Optional Blender working file | Not a required intake format and not a replacement for the original SKP/RVT. No Blender route was verified here; if used, record the actual Blender version and avoid an unverified legacy-COLLADA route. |
 | `.png` / `.jpg` | Private visual reference | Keep screenshots private; repository records contain only non-sensitive fingerprints/results. PNG is preferred for lossless screenshots. |
 
-The v1 plan still includes SKP, IFC, glTF, FBX, and OBJ under ADR-F-08. It does **not** require converting every block to every format during initial intake. Start with the native original and its screenshots; add GLB, IFC, FBX, or OBJ when available or when a specific comparison needs them.
+The v1 plan still includes SKP, IFC, glTF, FBX, and OBJ under ADR-F-08. It does **not** require converting every block to every format during initial intake. Start with the native original and its screenshots; add GLB or IFC when available or when a specific comparison needs them. FBX/OBJ/DAE/BLEND remain optional derived inputs, not a presumed lossless route.
+
+For conversion into another application, prefer that application's native glTF/IFC import/export or a documented direct-link add-in. Record the add-in name, version, and settings, then repeat geometry, material, visibility, name, and cut-list checks. No add-in was tested in this environment. **ADR-F-08 is unchanged:** reducing v1 to three primary formats or removing FBX/OBJ requires a separate ADR revision and explicit user approval.
 
 ## Upload set for each block
+
+For the two current samples, the 12 owner-supplied screenshots have already been received and inspected. Four UI captures show SketchUp application versions `24.0.553` and `22.0.354`; they do not establish SKP creation versions. Eight viewport captures are source references, not independent GLB-viewer evidence. For new samples, use the following set:
 
 For a SketchUp block, upload:
 

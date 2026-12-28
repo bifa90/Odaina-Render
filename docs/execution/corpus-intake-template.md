@@ -26,6 +26,6 @@ Rules:
 
 ## Format and screenshot route
 
-See `docs/execution/corpus-format-intake.md` for the selected private-test route. Keep the native original (`.skp`, `.rvt`, or another application's native file) unchanged and add a screenshot from inside that application. Use `.glb` as a documented derived comparison input, and use `.ifc` alongside `.rvt` for Revit. Blender/`.blend` is not a required intake format.
+See `docs/execution/corpus-format-intake.md` and the two-sample results in `docs/execution/corpus-format-study.md` for the selected private-test route. Keep the native original (`.skp`, `.rvt`, or another application's native file) unchanged and add a screenshot from inside that application. Use `.glb` only as a validated derived comparison input, and use `.ifc` alongside `.rvt` for Revit. DAE/FBX/OBJ/BLEND are not mandatory intermediates; Blender/`.blend` is not a required intake format.
 
 Use one CSV row per physical file. For a derived model or screenshot, include `derived_from=<original asset_id>` or `reference_for=<asset_id>` in `notes`. Record converter/version/settings and rights for every derived file. Screenshots are private supporting evidence, not proof of geometry, version, or visual fidelity. Do not convert every block to every format during initial intake.

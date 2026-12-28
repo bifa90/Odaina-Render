@@ -20,6 +20,6 @@ python scripts/validate_corpus_intake.py docs/execution/corpus-intake.csv --asse
 
 The two current private-test SKP fingerprints and their derived GLB fingerprints, verification limits, and GLB structural comparison are recorded in `docs/execution/corpus-private-verification.md`. GSketch parse/export/PDF checks are not SketchUp import or pixel-level visual-fidelity tests.
 
-Follow `docs/execution/corpus-format-intake.md` for new uploads: preserve the native original, add an application screenshot, and register GLB/IFC/FBX/OBJ derivatives separately with conversion and rights metadata. Blender is not a required intake format. Use one intake row per physical file and link derived/reference files in `notes`.
+Follow `docs/execution/corpus-format-intake.md` for new uploads: preserve the native original, add an application screenshot, and register GLB/IFC derivatives separately with conversion and rights metadata. The two-sample results in `docs/execution/corpus-format-study.md` keep DAE/FBX/OBJ/BLEND optional rather than mandatory intermediates; Blender is not a required intake format. Use one intake row per physical file and link derived/reference files in `notes`.
 
 The project logo is pending from Arch. Bilal Fadhl in SVG format. Public distribution requires a separate rights review.
