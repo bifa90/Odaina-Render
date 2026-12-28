@@ -2,7 +2,7 @@
 
 ## الوثائق التنفيذية
 
-- [الخطة النهائية — Agent Execution Plan Final v1.1](odaina_render_agent_execution_plan_final.md)
+- [الخطة النهائية — Agent Execution Plan Final v1.2](odaina_render_agent_execution_plan_final.md)
 - [ADR-W-01 — عقد العمل التراكمي](docs/adr/ADR-W-01-cumulative-phase-workflow.md)
 - [مراجعة تاريخية للنسخة السابقة والتعارضات](review_odaina_render_prompt_plan.md)
 - [تعليمات الوكيل](AGENTS.md)
