@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "view.schema.json",
+  "title": "Odaina view",
+  "type": "object",
+  "required": ["id", "name", "kind", "camera", "visible_layers_zones", "lighting_scene", "default_profile"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "kind": {
+      "enum": ["persp", "ortho", "section", "plan", "elevation", "rcp"]
+    },
+    "camera": {
+      "type": "object",
+      "required": ["projection"],
+      "properties": {
+        "pos": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "target": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "fov_or_lens": { "type": "number", "exclusiveMinimum": 0 },
+        "projection": { "enum": ["perspective", "orthographic"] },
+        "clip": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "visible_layers_zones": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "lighting_scene": { "type": "string", "minLength": 1 },
+    "default_profile": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": false
+}
