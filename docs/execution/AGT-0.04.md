@@ -26,6 +26,8 @@ Build a 20–50 sample architectural/interior Corpus with expectations, referenc
 ## Verification
 
 - Private Drive test folder created with intake instructions and a blank rights template.
+- Added `scripts/validate_corpus_intake.py` with unit tests and CI metadata validation.
+- Private assets can be hashed locally with `--assets-dir corpus/private`; private media remains ignored by Git.
 - No private media was copied into the repository; no product code was added.
 - Implementation verification has not started.
 

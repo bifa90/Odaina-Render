@@ -18,3 +18,4 @@
 - [سجل AGT-0.04 — Private test intake](docs/execution/AGT-0.04.md)
 - [سجل المطور والشعار](AUTHORS.md)
 - [قالب إدخال أصول Corpus](docs/execution/corpus-intake-template.md)
+- [دليل إدخال Corpus والتحقق](corpus/README.md)
