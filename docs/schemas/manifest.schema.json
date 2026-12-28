@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "title": "Odaina canonical manifest — draft",
+  "type": "object",
+  "required": ["project_fingerprint", "cook_fingerprint", "settings_fingerprint", "files", "warnings", "build_version"],
+  "properties": {
+    "project_fingerprint": { "type": "string", "minLength": 1 },
+    "cook_fingerprint": { "type": "string", "minLength": 1 },
+    "settings_fingerprint": { "type": "string", "minLength": 1 },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "build_version": { "type": "string", "minLength": 1 },
+    "dimensions": { "type": "object" },
+    "color_profile": { "type": "string" }
+  },
+  "additionalProperties": false
+}

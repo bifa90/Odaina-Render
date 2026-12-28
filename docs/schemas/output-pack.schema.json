@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "output-pack.schema.json",
+  "title": "Odaina output pack — draft",
+  "type": "object",
+  "required": ["pack_id", "views", "variant_matrix", "profiles", "naming_pattern", "board_template", "include_schedules", "include_manifest"],
+  "properties": {
+    "pack_id": { "type": "string", "minLength": 1 },
+    "views": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "variant_matrix": { "type": "object" },
+    "profiles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "naming_pattern": { "type": "string", "minLength": 1 },
+    "board_template": { "type": "string", "minLength": 1 },
+    "include_schedules": { "type": "boolean" },
+    "include_manifest": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}
