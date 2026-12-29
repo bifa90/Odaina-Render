@@ -2,7 +2,19 @@
 
 **Status:** `DRAFT_PRIVATE_TEST_ONLY` — not an approved Corpus sample set, not an expected-output approval, and not an AGT-0.04/G0 pass.
 
-The owner authorized the agent to choose samples and revise those choices without further consultation. This delegation does not certify legal ownership, grant public-distribution permission, or override the exclusions for incomplete projects and rejected client concepts. The machine-readable selection register is [`corpus-sample-selection.csv`](corpus-sample-selection.csv).
+The owner authorized the agent to choose samples and revise those choices without further consultation. The owner also declared full ownership of the three RVT/IFC pairs and authorized private testing/development use for those records. This delegation does not independently certify legal ownership, grant public-distribution permission, or override the exclusions for incomplete projects and rejected client concepts. The machine-readable selection register is [`corpus-sample-selection.csv`](corpus-sample-selection.csv).
+
+## Owner declaration and documented RVT/IFC pairs
+
+The owner confirmed on 2026-12-28 that the following files are theirs and that they personally converted the corresponding RVT originals into IFC using their program version 2026. These relationships and the private testing/development authorization are recorded as **owner declarations**, not independent legal or Revit verification:
+
+| Native RVT | Owner-declared self-converted IFC | Recorded relationship | Scope |
+|---|---|---|---|
+| `اسامة التركي.rvt` | `اسامة التركي.ifc` | `derived_from=personal-osama-al-turki-rvt` | private testing/development only |
+| `الغسيل.rvt` | `الغسيل.ifc` | `derived_from=personal-al-ghaseel-rvt` | private testing/development only |
+| `مشرروع المستشفى الاحساني.rvt` | `مشرروع المستشفى الاحساني.ifc` | `derived_from=personal-al-mustashfa-ahsani-rvt` | private testing/development only |
+
+The six records are marked `OWNER_DOCUMENTED_PRIVATE_TEST_SAMPLE` in the selection register. This documents their owner/source relationship; it does not prove Revit import, visual completeness, approved expectations, or public-distribution rights. Rejected client concepts remain excluded from approved expected outputs.
 
 ## Selected draft candidates
 
@@ -49,11 +61,11 @@ No cook, final output generation, or approved Manifest is performed by this draf
 
 - `222 (1).skp` and `222 (2).skp` are possible variants of `personal-222`; they are not counted as independent projects without confirmation.
 - GLBs are derived comparison inputs, not independent projects.
-- The three IFC files remain private-test candidates with unresolved RVT relationships, rights, and visual review.
+- The three IFC/RVT pairs now have owner-confirmed self-conversion relationships and private testing/development authorization; independent Revit/visual review and public rights review remain pending.
 - `images.jpg` is an **identity-only reference for the Al-Ashrafiya mosque minaret/program identity**. It is excluded from Corpus sample count and is not evidence of model visual fidelity.
 - `الغسيل.jpg` is an owner-confirmed isometric block reference for `الغسيل.rvt`; it does not prove Revit import, IFC correspondence, completeness, or visual fidelity.
 - Incomplete projects and rejected client concepts remain excluded from approved expected outputs.
 
 ## Gate result
 
-AGT-0.04 remains **In Progress**. The required 20–50 approved architectural/interior samples, approved expectations, complete reference packs and expected outputs, valid Manifests, and complete source/rights records are not yet present. AGT-0.05 must not be represented as a passed successor phase until this gate is satisfied.
+AGT-0.04 remains **In Progress**. The owner declaration resolves only the private testing/development permission scope. The required 20–50 approved architectural/interior samples, approved expectations, complete reference packs and expected outputs, valid Manifests, and complete source/rights records are not yet present. AGT-0.05 must not be represented as a passed successor phase until this gate is satisfied.
