@@ -1,0 +1,22 @@
+{
+  "axes": "PENDING_OWNER_CONTRACT",
+  "cook_performed": false,
+  "derived_comparison": "2222.glb",
+  "draft": true,
+  "generated_views": [],
+  "native_source": "2222.skp",
+  "numeric_visual_threshold": "PENDING_OWNER_REVIEW",
+  "output_format": "PENDING_FORMAT_REVIEW",
+  "profiles": [],
+  "required_views": [
+    "persp",
+    "ortho",
+    "section",
+    "plan",
+    "elevation",
+    "rcp"
+  ],
+  "sample_id": "personal-2222",
+  "status": "PRIVATE_DRAFT_NOT_APPROVED",
+  "units": "PENDING_OWNER_CONTRACT"
+}

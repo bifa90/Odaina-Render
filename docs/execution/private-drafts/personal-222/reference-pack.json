@@ -1,0 +1,202 @@
+{
+  "derived": {
+    "conversion_settings": "unconfirmed",
+    "converter": "SimLab GLTF (owner metadata)",
+    "converter_version": "unconfirmed",
+    "file_name": "222.glb",
+    "sha256": "9f586066d4f1fba339b7a19e122a33bf2f29931821b681739657b027ca2d41bd",
+    "size_bytes": 10054924
+  },
+  "native": {
+    "file_name": "222.skp",
+    "sha256": "1e8065ee71c97beacde643fc5864341d7e9825cffe3e8311ecdf8ae0c18d69e4",
+    "size_bytes": 13360710
+  },
+  "pack_id": "PRIVATE-REFERENCE-PERSONAL-222-DRAFT",
+  "review": {
+    "approved": false,
+    "derived_glb_visual_equivalence": "NOT_ESTABLISHED",
+    "direct_native_skp_visual_equivalence": "VERIFICATION_DEFERRED",
+    "existing_screenshots_reviewed": true,
+    "independent_proxy_visual_review": "COMPLETED_LIMITED_NEUTRAL_GEOMETRY",
+    "native_visual_reference_status": "REVIEWED_EXISTING_REFERENCES",
+    "next_step": "Review the retained private proxy/GLB previews and existing owner references. Direct native-SKP rendering and owner approval remain pending; no new full screenshot set is requested.",
+    "owner": "project owner",
+    "reason": "Direct native-SKP rendering was not available in the current environment. An independent same-camera comparison was completed using a GSketch-derived STL proxy and neutral materials, but this does not establish direct native-SKP/GLB equivalence.",
+    "review_date": "2026-12-28",
+    "visual_review": {
+      "camera_parameters": "corpus/private/review/camera-parameters.json (ignored private storage)",
+      "limitations": [
+        "Neutral material override does not compare textures, materials, lighting, or scene semantics.",
+        "Camera is repeatable but not the exact owner screenshot camera.",
+        "STL proxy and GLB are different representations; pixel differences are diagnostic only.",
+        "Direct native-SKP visual equivalence remains verification-deferred."
+      ],
+      "method": "GSketch 0.1.50 SKP-to-STL proxy; Three.js r188; headless Chromium WebGL2; neutral material override; same orthographic camera per pair.",
+      "observations": "Whole-site and selected close-up views show broadly similar overall site/building massing and facade strips. This does not clear the known triangle-count and sampled-surface differences; the close-up camera is repeatable but is not the exact owner screenshot camera.",
+      "pairs": [
+        {
+          "images": [
+            {
+              "file_name": "personal-222-skp-stl-proxy-whole-site.png",
+              "height": 720,
+              "path": "corpus/private/review/personal-222-skp-stl-proxy-whole-site.png",
+              "role": "GSketch-derived SKP STL proxy",
+              "sha256": "c388599216698845120dc08b3f8e6e2c9c77096899801086d5b9a672cbc03218",
+              "size_bytes": 48010,
+              "width": 960
+            },
+            {
+              "file_name": "personal-222-glb-whole-site.png",
+              "height": 720,
+              "path": "corpus/private/review/personal-222-glb-whole-site.png",
+              "role": "owner GLB",
+              "sha256": "18f160b1e00dc0fae12c2d3a756b6d3a618809bd976ed14b3234a1348d3dbbb1",
+              "size_bytes": 46231,
+              "width": 960
+            }
+          ],
+          "pixel_diagnostic": {
+            "mean_absolute_channel_difference_0_255": 0.05934317129629629,
+            "percent_pixels_any_channel_difference_over_10": 0.018518518518518517,
+            "percent_pixels_any_channel_difference_over_30": 0.0027488425925925927
+          },
+          "view": "whole-site"
+        },
+        {
+          "images": [
+            {
+              "file_name": "personal-222-skp-stl-proxy-closeup.png",
+              "height": 720,
+              "path": "corpus/private/review/personal-222-skp-stl-proxy-closeup.png",
+              "role": "GSketch-derived SKP STL proxy",
+              "sha256": "9290ae437497dee82a66c1988c23727fefa8416ab6af2eca8d9c98825daa390c",
+              "size_bytes": 205718,
+              "width": 960
+            },
+            {
+              "file_name": "personal-222-glb-closeup.png",
+              "height": 720,
+              "path": "corpus/private/review/personal-222-glb-closeup.png",
+              "role": "owner GLB",
+              "sha256": "59906ea19db65bd2ff71940e23b295a28e9388029baa2e297dc13aa8f6deefea",
+              "size_bytes": 207492,
+              "width": 960
+            }
+          ],
+          "pixel_diagnostic": {
+            "mean_absolute_channel_difference_0_255": 0.8547034143518518,
+            "percent_pixels_any_channel_difference_over_10": 0.6814236111111112,
+            "percent_pixels_any_channel_difference_over_30": 0.02879050925925926
+          },
+          "view": "closeup"
+        }
+      ],
+      "report": "docs/execution/private-drafts/visual-review.md",
+      "source_proxy": "GSketch-derived STL from the existing native SKP; not a direct SketchUp render",
+      "status": "COMPLETED_LIMITED_NEUTRAL_GEOMETRY_NOT_EQUIVALENCE"
+    }
+  },
+  "rights_scope": "private testing only; public distribution not approved",
+  "sample_id": "personal-222",
+  "screenshots": [
+    {
+      "application": "SketchUp (owner-provided reference)",
+      "application_version": "not established from this capture",
+      "camera_metadata": "not recorded",
+      "evidence_type": "viewport reference",
+      "file_name": "222-1.jpg",
+      "reference_for": "personal-222",
+      "sha256": "c826ee6bd21b5c5aa607c1590871cde83d070a9e71c1e8c71299006b514cc47f",
+      "size_bytes": 654642,
+      "skp_creation_version": "not established"
+    },
+    {
+      "application": "SketchUp (owner-provided reference)",
+      "application_version": "not established from this capture",
+      "camera_metadata": "not recorded",
+      "evidence_type": "viewport reference",
+      "file_name": "222-2.jpg",
+      "reference_for": "personal-222",
+      "sha256": "67791706e2ae6885e5971b304a14daa42ef6139188439a4c8499402fb5fc3f82",
+      "size_bytes": 437229,
+      "skp_creation_version": "not established"
+    },
+    {
+      "application": "SketchUp (owner-provided reference)",
+      "application_version": "not established from this capture",
+      "camera_metadata": "not recorded",
+      "evidence_type": "viewport reference",
+      "file_name": "222-3.jpg",
+      "reference_for": "personal-222",
+      "sha256": "65c469c0662a60ef5dd49c147ecde1d26f9f4508433fefe991ac5659197a442b",
+      "size_bytes": 547379,
+      "skp_creation_version": "not established"
+    },
+    {
+      "application": "SketchUp 2024",
+      "application_version": "24.0.553",
+      "camera_metadata": "not recorded",
+      "evidence_type": "application-version UI capture",
+      "file_name": "لقطة شاشة 2026-12-28 122920.png",
+      "reference_for": "personal-222",
+      "sha256": "8bc0b8c061ec05c173af81c0267b02e536bb8932f94779ae5579d0e5aa81d510",
+      "size_bytes": 811025,
+      "skp_creation_version": "not established"
+    },
+    {
+      "application": "SketchUp Pro 2022",
+      "application_version": "22.0.354",
+      "camera_metadata": "not recorded",
+      "evidence_type": "application-version UI capture",
+      "file_name": "لقطة شاشة 2026-12-28 123128.png",
+      "reference_for": "personal-222",
+      "sha256": "338bcb8cc23a472accf73a987fbe094a1c3e0f81a483f9d51bdb202395cbbf0a",
+      "size_bytes": 836014,
+      "skp_creation_version": "not established"
+    }
+  ],
+  "status": "PRIVATE_DRAFT_REVIEWED_WITH_LIMITATIONS_NOT_APPROVED",
+  "structural_evidence": {
+    "bounds_max_abs_difference_mm": 0.0156,
+    "glb_validator": {
+      "degenerate_triangle_notice": "2 degenerate triangles out of 323 in one indices accessor",
+      "errors": 0,
+      "informational_categories": [
+        "NODE_EMPTY",
+        "IMAGE_NPOT_DIMENSIONS",
+        "ACCESSOR_INDEX_TRIANGLE_DEGENERATE"
+      ],
+      "informational_findings": 9,
+      "rechecked": true,
+      "scope": "structural validation only",
+      "tool": "gltf-validator",
+      "tool_version": "2.0.0-dev.3.10",
+      "warnings": 0
+    },
+    "interpretation": "Supportive structural evidence only; not visual equivalence, losslessness, or completeness approval.",
+    "skp_gsketch": {
+      "cutlist_rows": 17,
+      "faces": 51354,
+      "groups": 2,
+      "roundtrip": "matched",
+      "scenes": 1
+    },
+    "source_record": "docs/execution/corpus-private-verification.md",
+    "surface_difference_approx_mm": "about 150",
+    "triangle_comparison": {
+      "difference": 657,
+      "glb": 73841,
+      "percent_approx": 0.9,
+      "skp_stl": 73184
+    }
+  },
+  "warnings": [
+    "PRIVATE_TEST_ONLY",
+    "PUBLIC_DISTRIBUTION_NOT_APPROVED",
+    "GLB_VISUAL_EQUIVALENCE_NOT_PROVEN",
+    "EXPECTATIONS_NOT_OWNER_APPROVED",
+    "DIRECT_SKP_VISUAL_REVIEW_DEFERRED",
+    "NEUTRAL_PROXY_REVIEW_NOT_EQUIVALENCE"
+  ]
+}

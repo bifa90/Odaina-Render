@@ -1,0 +1,19 @@
+{
+  "build_version": "phase0-private-draft-no-cook",
+  "color_profile": "PENDING_NOT_APPROVED",
+  "cook_fingerprint": "c0f6c7685f81df1e9bed2f94fd796dd96cb8c0c83df7ff88fea547547b7756f7",
+  "dimensions": {
+    "status": "PENDING_NOT_MEASURED"
+  },
+  "files": [],
+  "project_fingerprint": "1e8065ee71c97beacde643fc5864341d7e9825cffe3e8311ecdf8ae0c18d69e4",
+  "settings_fingerprint": "651642dd12cd614346e2ebaaa4ac79c5195cd2c9a0baf7a97b9c55e467df0444",
+  "warnings": [
+    "DRAFT_PRIVATE_NOT_COOKED",
+    "NO_OUTPUT_FILES",
+    "EXPECTATIONS_NOT_OWNER_APPROVED",
+    "PUBLIC_DISTRIBUTION_NOT_APPROVED",
+    "GLB_VISUAL_EQUIVALENCE_NOT_ESTABLISHED",
+    "DIRECT_SKP_VISUAL_REVIEW_DEFERRED"
+  ]
+}

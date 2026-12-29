@@ -3,8 +3,9 @@
 - **Status:** investigation complete for two private test samples; not an AGT-0.04 completion claim, a G0 pass, or public-distribution clearance.
 - **Samples:** `personal-222` and `personal-2222`, owned by **م. بلال فضل — Arch. Bilal Fadhl**, for private testing only.
 - **Originals:** the SKP files and their fingerprints remain unchanged. All conversions and render probes were scratch files outside Git.
-- **Tools:** GSketch 0.1.50; `libassimp@0.5.0`; `obj2gltf@3.2.0`; `fbx2gltf@0.9.7-p1`; `gltf-validator@2.0.0-dev.3.10`. The owner-supplied GLBs identify their generator as `SimLab GLTF`, but its version and detailed settings are unconfirmed.
-- **Not run:** independent SketchUp, an independent GLB viewer, or Blender. Blender `bpy==4.5.18` could not be imported because the environment lacks X/GL libraries. No Blender result is claimed.
+- **Tools:** GSketch 0.1.50; `libassimp@0.5.0`; `obj2gltf@3.2.0`; `fbx2gltf@0.9.7-p1`; `gltf-validator@2.0.0-dev.3.10`. A historical limited visual review record also lists Three.js r188/headless Chromium. The owner-supplied GLBs identify their generator as `SimLab GLTF`, but its version and detailed settings are unconfirmed.
+- **Not run:** independent SketchUp or Blender. Blender `bpy==4.5.18` could not be imported because the environment lacks X/GL libraries. No Blender result is claimed. The later Three.js review was limited to neutral STL-proxy/GLB geometry and is not a direct native-SKP, material, or scene-equivalence test.
+- **Evidence availability:** the later Three.js review is a historical record. The current workspace does not contain `corpus/private/review/` or `corpus/private/screenshots/`; referenced previews, camera parameters, and screenshots were not restored or rechecked.
 
 ## Method and normalization
 
@@ -41,7 +42,7 @@ The study compared native SKP-derived ASCII STL, raw GSketch COLLADA (DAE), owne
 
 The raw DAE is therefore **not generally a corrupt geometry export**: its sampled surface is very close to the native SKP-derived STL. The very large loss occurs on the GSketch DAE import/export/roundtrip path. The direct DAE-to-STL check shows that the loss is not specific to the SKP roundtrip, but these CLI runs do not isolate the DAE importer from the STL exporter. The GSketch binary contains a triangle-simplification warning, but the exact threshold was not exposed; the measured path-level loss is recorded without inventing a threshold or assigning it to Assimp.
 
-The owner GLB has a separate completeness/visibility/export difference. Sampled native-SKP surface points were far from the owner GLB, concentrated in the scratch DAE groups `g0` for `222` and `g4` for `2222`; the reverse owner-GLB→SKP-STL samples were close. This localizes missing or altered native surface coverage rather than a uniform offset. It does not prove whether the owner GLB intentionally omitted hidden parts or whether a converter dropped visible parts. The owner must supply the GLB export settings and a same-camera independent-viewer check to resolve that question.
+The owner GLB has a separate completeness/visibility/export difference. Sampled native-SKP surface points were far from the owner GLB, concentrated in the scratch DAE groups `g0` for `222` and `g4` for `2222`; the reverse owner-GLB→SKP-STL samples were close. This localizes missing or altered native surface coverage rather than a uniform offset. It does not prove whether the owner GLB intentionally omitted hidden parts or whether a converter dropped visible parts. The owner must supply the GLB export settings and review the historical same-camera neutral STL-proxy/GLB record to resolve that question; its preview bytes are absent and were not rechecked, and direct native-SKP and material/visibility checks remain open.
 
 Assimp DAE→OBJ/GLB preserved the raw DAE triangle counts and corresponding geometry within floating-point/export precision. Normalized FBX surface checks also remained close to DAE. These measurements do not support blaming Assimp's raw geometry export, but they do not isolate the responsible stage inside GSketch.
 
@@ -68,7 +69,7 @@ Assimp DAE→OBJ/GLB preserved the raw DAE triangle counts and corresponding geo
 The measurements support the following **preliminary recommendation for owner review**. It is not an approved final format decision, an ADR change, or authorization to change the v1 scope:
 
 1. **Keep each native original first**—SKP for these SketchUp samples and RVT for Revit samples—with its fingerprint, source, usage rights, application version, and screenshots.
-2. **Use GLB as a documented derived real-time candidate**, not as a replacement for SKP/RVT. Record the source-SKP/RVT fingerprint, converter/version/settings, texture and alpha checks, and an independent same-camera visual result before using it as an expected output.
+2. **Use GLB as a documented derived real-time candidate**, not as a replacement for SKP/RVT. Record the source-SKP/RVT fingerprint, converter/version/settings, texture and alpha checks, and an independent same-camera visual result before using it as an expected output. The historical limited neutral proxy/GLB result is recorded as metadata, but its preview bytes are absent and it does not replace the material/visibility or direct-native checks.
 3. **Use IFC alongside RVT for Revit**, with IFC version/export settings and a loss report.
 4. **Do not require DAE, FBX, OBJ, or BLEND as conversion intermediates.** If another application needs conversion, prefer its native glTF/IFC import/export or a documented direct-link add-in; record the add-in/version/settings and validate the result. No add-in has been tested here.
 5. **Do not select a universal three-primary-format set from two samples.** A three-format proposal and any removal of FBX/OBJ from v1 require a separate, explicit ADR revision and user approval.
@@ -79,7 +80,7 @@ The measurements support the following **preliminary recommendation for owner re
 
 - Register the remaining private project/student samples until the approved 20–50-sample Corpus and rights records are complete; two samples are insufficient for AGT-0.04.
 - For each sample, retain native originals and record expectations, reference packs, expected outputs, Manifests, source/usage rights, and derivative fingerprints/converter/settings.
-- Obtain same-camera screenshots from an independent GLB viewer and close-ups of any reported distortion. The supplied SketchUp screenshots confirm application UI versions (`24.0.553` and `22.0.354`), not SKP creation versions or GLB visual equivalence.
+- Review the historical same-camera neutral STL-proxy/GLB record; the referenced renders are absent and were not rechecked. If they are recovered, review them and obtain close-ups of any reported distortion. Direct native-SKP and material/visibility checks remain separate. The historical SketchUp screenshot references identify application UI versions (`24.0.553` and `22.0.354`), not SKP creation versions or GLB visual equivalence.
 - Obtain the owner GLB converter/version/settings and clarify hidden-part/visibility handling. Run independent SketchUp import checks when a suitable environment is available.
 - If BLEND is needed, run it on a display-equipped Blender environment and record the actual version/route; do not infer a result from the failed `bpy` import.
 

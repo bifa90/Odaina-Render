@@ -1,0 +1,1134 @@
+{
+  "schema_version": "1.0",
+  "status": "DIAGNOSTIC_REPORT_COMPLETE_WITH_OPEN_G1_CHECKS; AGT-0.04_AND_G0_OPEN",
+  "tool": {
+    "name": "OpenSKP",
+    "version": "1.11.0",
+    "install": "python3 -m venv /tmp/odaina-openskp-venv && pip install openskp==1.11.0 pillow",
+    "primary_mode": "default (textures enabled; separate front/back representation)",
+    "fallback": "SKP2GLTF through Docker only if OpenSKP fails for a specific sample; not used"
+  },
+  "method": {
+    "surface_samples_per_direction": 2000,
+    "surface_method": "trimesh.Scene.to_geometry (applies node transforms and OpenSKP per-mesh origins) -> sample_surface -> closest_point; 2,000 samples per direction; distances are sampled diagnostics, not exhaustive maxima or an approved tolerance",
+    "color_method": "Material-name-matched raw glTF factors, alpha/double-sided fields, decoded-image hashes/dimensions/mean RGB; expected linear values computed from owner sRGB; no rendered color/appearance acceptance claim",
+    "bounds_method": "world-space scene bounds after applying node transforms and OpenSKP per-mesh origins; millimetre deltas computed by multiplying common final GLB scene units by 1000",
+    "unit_reconciliation": {
+      "open_skp": "OpenSKP 1.11.0 scene positions are metres/Y-up; internal inches are multiplied by 0.0254; CLI explicitly passes units=\"m\" (the API default is mm)",
+      "owner_glb": "Owner GLBs contain explicit 0.0254 scale nodes and complex node/root transforms; final transformed bounds align with OpenSKP bounds",
+      "comparison_coordinate_basis": "Common final GLB scene coordinates after transforms; distances are reported as mm under the OpenSKP metre interpretation",
+      "remaining_caveat": "This is not independent SketchUp unit certification or a final unit/axis contract; owner native unit metadata was not independently available",
+      "private_reconciliation": "corpus/private/openskp/unit-transform-summary.json",
+      "owner_raw_node_inventory": {
+        "222.glb": {
+          "explicit_scale_nodes": 5,
+          "uniform_0_0254_scale_nodes": 3,
+          "non_uniform_scale_nodes": 1,
+          "matrix_nodes": 12,
+          "nonzero_matrix_translations": 11
+        },
+        "2222.glb": {
+          "explicit_scale_nodes": 161,
+          "uniform_0_0254_scale_nodes": 1,
+          "non_uniform_scale_nodes": 11,
+          "matrix_nodes": 6,
+          "nonzero_matrix_translations": 5
+        }
+      },
+      "open_skp_baked_bounds_match": "default and single final transformed bounds matched the recorded source-scene bounds for both samples; this is a diagnostic comparison, not independent SketchUp verification"
+    }
+  },
+  "samples": [
+    {
+      "sample_id": "personal-222",
+      "native": {
+        "file_name": "222.skp",
+        "sha256": "1e8065ee71c97beacde643fc5864341d7e9825cffe3e8311ecdf8ae0c18d69e4",
+        "parser": {
+          "version": "24.0.553",
+          "units": "Meter",
+          "definitions": 38,
+          "instances": 113,
+          "faces": 50144,
+          "tags": 1,
+          "materials": 25
+        },
+        "scene": {
+          "primitive_count": 215,
+          "triangle_count": 138470,
+          "vertex_count": 323657,
+          "bounds_metres_y_up": [
+            [
+              -181.09811401367188,
+              -65.0,
+              -221.9036865234375
+            ],
+            [
+              202.8460693359375,
+              63.255550384521484,
+              490.4818202853203
+            ]
+          ],
+          "material_count": 18,
+          "texture_count": 11,
+          "unread_root_entities": 0
+        }
+      },
+      "owner_glb": {
+        "file_name": "222.glb",
+        "sha256": "9f586066d4f1fba339b7a19e122a33bf2f29931821b681739657b027ca2d41bd",
+        "validator": {
+          "path": "corpus/private/222.glb",
+          "errors": 0,
+          "warnings": 0,
+          "infos": 9,
+          "messages": 9,
+          "truncated": false,
+          "counts": {
+            "2:NODE_EMPTY": 2,
+            "2:IMAGE_NPOT_DIMENSIONS": 6,
+            "2:ACCESSOR_INDEX_TRIANGLE_DEGENERATE": 1
+          },
+          "info": {
+            "generator": "SimLab GLTF",
+            "totalTriangleCount": 73841,
+            "totalVertexCount": 176056,
+            "drawCallCount": 173,
+            "materialCount": 13,
+            "hasTextures": true
+          }
+        },
+        "trimesh": {
+          "path": "corpus/private/222.glb",
+          "load_seconds": 0.05872678756713867,
+          "geometry_count": 173,
+          "graph_nodes": 340,
+          "bounds": [
+            [
+              -181.09810684161135,
+              -64.9999968131814,
+              -221.90366979530194
+            ],
+            [
+              202.84605533268967,
+              63.25554982100242,
+              490.48183235368197
+            ]
+          ],
+          "unique_geometry_triangles": 73841,
+          "unique_geometry_vertices": 176056
+        }
+      },
+      "conversions": [
+        {
+          "mode": "default",
+          "command": "openskp convert --textures corpus/private/222.skp corpus/private/openskp/222.openskp.glb",
+          "elapsed_seconds": 7.088,
+          "output": {
+            "file_name": "222.openskp.glb",
+            "sha256": "cd3a8fb19d3a01b08a7899213c95665855c26b677f6e7e3db3299d8873e40129",
+            "size_bytes": 20403740
+          },
+          "validator": {
+            "path": "corpus/private/openskp/222.openskp.glb",
+            "errors": 0,
+            "warnings": 0,
+            "infos": 39,
+            "messages": 467,
+            "truncated": false,
+            "counts": {
+              "3:BUFFER_VIEW_TARGET_MISSING": 428,
+              "2:UNUSED_OBJECT": 30,
+              "2:IMAGE_NPOT_DIMENSIONS": 9
+            },
+            "info": {
+              "generator": "https://github.com/mikedh/trimesh",
+              "totalTriangleCount": 138470,
+              "totalVertexCount": 323657,
+              "drawCallCount": 215,
+              "materialCount": 18,
+              "hasTextures": true
+            }
+          },
+          "trimesh": {
+            "path": "corpus/private/openskp/222.openskp.glb",
+            "load_seconds": 0.08499598503112793,
+            "geometry_count": 215,
+            "graph_nodes": 216,
+            "bounds": [
+              [
+                -181.09811401367188,
+                -65.0,
+                -221.9036865234375
+              ],
+              [
+                202.8460693359375,
+                63.255550384521484,
+                490.4818202853203
+              ]
+            ],
+            "unique_geometry_triangles": 138470,
+            "unique_geometry_vertices": 323657
+          },
+          "bounds_max_abs_difference_from_owner_mm": 0.016728135562971147,
+          "triangle_difference_from_owner": 64629,
+          "triangle_difference_percent_from_owner": 87.52454598393847,
+          "source_scene_triangle_count_matches": true,
+          "source_scene_bounds_match": true,
+          "surface_diagnostic": {
+            "owner_to_openskp": {
+              "samples": 2000,
+              "seconds": 0.615225076675415,
+              "mean_mm": 0.0032800976563600007,
+              "p50_mm": 0.0021475716649602765,
+              "p95_mm": 0.01014654474114989,
+              "p99_mm": 0.013972635069974967,
+              "max_mm": 0.024218455029516937,
+              "over_1mm_count": 0,
+              "over_1mm_percent": 0.0
+            },
+            "openskp_to_owner": {
+              "samples": 2000,
+              "seconds": 0.35599470138549805,
+              "mean_mm": 0.0035738981842086148,
+              "p50_mm": 0.0026133226833522883,
+              "p95_mm": 0.00986761861828345,
+              "p99_mm": 0.014249634869833562,
+              "max_mm": 0.024026510978147616,
+              "over_1mm_count": 0,
+              "over_1mm_percent": 0.0
+            }
+          },
+          "color_diagnostic": {
+            "exact_decoded_pixel_matches": 0,
+            "owner_image_count": 11,
+            "converted_image_count": 14,
+            "material_count_owner": 13,
+            "material_count_converted": 18,
+            "raw_material_differences": [
+              {
+                "name": "[0018_Brown]",
+                "owner_base_color_factor": [
+                  0.6470588445663452,
+                  0.16470588743686676,
+                  0.16470588743686676,
+                  1.0
+                ],
+                "converted_base_color_factor": [
+                  0.3762621229909065,
+                  0.02315336617811041,
+                  0.02315336617811041,
+                  1.0
+                ],
+                "max_abs_channel_difference": 0.2707967215754387,
+                "owner_alpha_mode": "MASK",
+                "converted_alpha_mode": "OPAQUE",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              },
+              {
+                "name": "[Translucent Glass Blue]",
+                "owner_base_color_factor": [
+                  0.3921568691730499,
+                  0.5843137502670288,
+                  0.929411768913269,
+                  0.5
+                ],
+                "converted_base_color_factor": [
+                  0.12743768043564743,
+                  0.3005437944157765,
+                  0.846873231509858,
+                  0.5
+                ],
+                "max_abs_channel_difference": 0.2837699558512523,
+                "owner_alpha_mode": "BLEND",
+                "converted_alpha_mode": "BLEND",
+                "owner_double_sided": true,
+                "converted_double_sided": false
+              }
+            ],
+            "double_sided_difference_material_names": [
+              "11",
+              "[Asphalt New]",
+              "[Granite Light Gray]",
+              "[Metal Corrugated Shiny]",
+              "[Pavers Stone Walk]",
+              "[Polished Concrete New]",
+              "[Polished Concrete Old]",
+              "[Sandstone]",
+              "[Stone Brushed Khaki]",
+              "[Stone Vein Gray]",
+              "[Translucent Glass Blue]"
+            ],
+            "appearance_acceptance": "VERIFICATION_DEFERRED_TO_G1_ADR_F_11",
+            "material_name_matched_records": 16,
+            "image_pairs_compared": 14,
+            "image_dimension_mismatches": 0,
+            "exact_decoded_pixel_hash_matches": 0,
+            "max_mean_rgb_channel_abs_difference_0_255": 1.2709142857142979,
+            "max_abs_difference_from_expected_srgb_to_linear": 2.7954438874822074e-08,
+            "alpha_mode_differences": [
+              {
+                "name": "[0018_Brown]",
+                "owner": "MASK",
+                "converted": "OPAQUE"
+              }
+            ],
+            "double_sided_difference_count": 12,
+            "color_factor_note": "Non-textured colored factors match expected sRGB-to-linear conversion within float32 rounding; texture pixels were re-encoded and have no exact decoded-hash matches",
+            "detailed_color_report_private": "corpus/private/openskp/222.default-material-color-compare.json",
+            "raw_factor_or_alpha_differences": [
+              {
+                "name": "[0018_Brown]",
+                "owner_base_color_factor": [
+                  0.6470588445663452,
+                  0.16470588743686676,
+                  0.16470588743686676,
+                  1.0
+                ],
+                "converted_base_color_factor": [
+                  0.3762621229909065,
+                  0.02315336617811041,
+                  0.02315336617811041,
+                  1.0
+                ],
+                "max_abs_channel_difference": 0.2707967215754387,
+                "owner_alpha_mode": "MASK",
+                "converted_alpha_mode": "OPAQUE",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              },
+              {
+                "name": "[Translucent Glass Blue]",
+                "owner_base_color_factor": [
+                  0.3921568691730499,
+                  0.5843137502670288,
+                  0.929411768913269,
+                  0.5
+                ],
+                "converted_base_color_factor": [
+                  0.12743768043564743,
+                  0.3005437944157765,
+                  0.846873231509858,
+                  0.5
+                ],
+                "max_abs_channel_difference": 0.2837699558512523,
+                "owner_alpha_mode": "BLEND",
+                "converted_alpha_mode": "BLEND",
+                "owner_double_sided": true,
+                "converted_double_sided": false
+              }
+            ]
+          },
+          "surface_transform_applied": true,
+          "surface_unit_basis": "Common final GLB scene units after node transforms; mm = scene units * 1000; not an approved tolerance",
+          "detailed_surface_report_private": "corpus/private/openskp/222.default-transformed-surface.json",
+          "outlier_attribution": {
+            "report_private": "corpus/private/openskp/222.default-outlier-attribution.json",
+            "method": "Scene.dump node transforms + concatenation; source/target glTF mesh and material attribution for sampled >1 mm reverse outliers",
+            "reverse_outliers_over_1mm": 0,
+            "reverse_outlier_source_materials": [],
+            "reverse_outlier_source_double_sided_ds_count": 0,
+            "reverse_outlier_source_component_ids": [],
+            "forward_outliers_over_1mm": 0,
+            "interpretation": "Localized sampled surface discrepancy; consistent with front/back/double-sided representation and/or omitted or displaced geometry. It does not prove native SKP intent, rendered appearance, or a global unit/scale error."
+          }
+        },
+        {
+          "mode": "single_surface",
+          "command": "openskp convert --textures --single-surface corpus/private/222.skp corpus/private/openskp/222.openskp-single.glb",
+          "elapsed_seconds": 5.928,
+          "output": {
+            "file_name": "222.openskp-single.glb",
+            "sha256": "ac580f8094929166e68d2fbe4c8419bcf15f25ce7ec8ef9a3b2246bce0cfbe5c",
+            "size_bytes": 14646272
+          },
+          "validator": {
+            "path": "corpus/private/openskp/222.openskp-single.glb",
+            "errors": 0,
+            "warnings": 0,
+            "infos": 23,
+            "messages": 354,
+            "truncated": false,
+            "counts": {
+              "3:BUFFER_VIEW_TARGET_MISSING": 331,
+              "2:UNUSED_OBJECT": 17,
+              "2:IMAGE_NPOT_DIMENSIONS": 6
+            },
+            "info": {
+              "generator": "https://github.com/mikedh/trimesh",
+              "totalTriangleCount": 73174,
+              "totalVertexCount": 167714,
+              "drawCallCount": 179,
+              "materialCount": 14,
+              "hasTextures": true
+            }
+          },
+          "trimesh": {
+            "path": "corpus/private/openskp/222.openskp-single.glb",
+            "load_seconds": 0.04963231086730957,
+            "geometry_count": 179,
+            "graph_nodes": 180,
+            "bounds": [
+              [
+                -181.09811401367188,
+                -65.0,
+                -221.9036865234375
+              ],
+              [
+                202.8460693359375,
+                63.255550384521484,
+                490.4818202853203
+              ]
+            ],
+            "unique_geometry_triangles": 73174,
+            "unique_geometry_vertices": 167714
+          },
+          "bounds_max_abs_difference_from_owner_mm": 0.016728135562971147,
+          "triangle_difference_from_owner": -667,
+          "triangle_difference_percent_from_owner": -0.9032922089354153,
+          "source_scene_triangle_count_matches": false,
+          "source_scene_bounds_match": true,
+          "surface_diagnostic": {
+            "owner_to_openskp": {
+              "samples": 2000,
+              "seconds": 0.4205939769744873,
+              "mean_mm": 0.0032800976568832826,
+              "p50_mm": 0.0021475716653314675,
+              "p95_mm": 0.010146544744912691,
+              "p99_mm": 0.013972635069977908,
+              "max_mm": 0.024218455029516937,
+              "over_1mm_count": 0,
+              "over_1mm_percent": 0.0
+            },
+            "openskp_to_owner": {
+              "samples": 2000,
+              "seconds": 0.30335116386413574,
+              "mean_mm": 0.07828746369493958,
+              "p50_mm": 0.0023710414398976365,
+              "p95_mm": 0.009944651013743795,
+              "p99_mm": 0.01368293553205565,
+              "max_mm": 150.0002420188251,
+              "over_1mm_count": 1,
+              "over_1mm_percent": 0.05
+            }
+          },
+          "color_diagnostic": {
+            "exact_decoded_pixel_matches": 0,
+            "owner_image_count": 11,
+            "converted_image_count": 11,
+            "material_count_owner": 13,
+            "material_count_converted": 14,
+            "raw_material_differences": [
+              {
+                "name": "[0018_Brown]",
+                "owner_base_color_factor": [
+                  0.6470588445663452,
+                  0.16470588743686676,
+                  0.16470588743686676,
+                  1.0
+                ],
+                "converted_base_color_factor": [
+                  0.3762621229909065,
+                  0.02315336617811041,
+                  0.02315336617811041,
+                  1.0
+                ],
+                "max_abs_channel_difference": 0.2707967215754387,
+                "owner_alpha_mode": "MASK",
+                "converted_alpha_mode": "OPAQUE",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              },
+              {
+                "name": "[Translucent Glass Blue]",
+                "owner_base_color_factor": [
+                  0.3921568691730499,
+                  0.5843137502670288,
+                  0.929411768913269,
+                  0.5
+                ],
+                "converted_base_color_factor": [
+                  0.12743768043564743,
+                  0.3005437944157765,
+                  0.846873231509858,
+                  0.5
+                ],
+                "max_abs_channel_difference": 0.2837699558512523,
+                "owner_alpha_mode": "BLEND",
+                "converted_alpha_mode": "BLEND",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              }
+            ],
+            "double_sided_difference_material_names": [],
+            "appearance_acceptance": "VERIFICATION_DEFERRED_TO_G1_ADR_F_11",
+            "material_name_matched_records": 13,
+            "image_pairs_compared": 11,
+            "image_dimension_mismatches": 0,
+            "exact_decoded_pixel_hash_matches": 0,
+            "max_mean_rgb_channel_abs_difference_0_255": 1.2709142857142979,
+            "max_abs_difference_from_expected_srgb_to_linear": 2.7954438874822074e-08,
+            "alpha_mode_differences": [
+              {
+                "name": "[0018_Brown]",
+                "owner": "MASK",
+                "converted": "OPAQUE"
+              }
+            ],
+            "double_sided_difference_count": 0,
+            "color_factor_note": "Non-textured colored factors match expected sRGB-to-linear conversion within float32 rounding; texture pixels were re-encoded and have no exact decoded-hash matches",
+            "detailed_color_report_private": "corpus/private/openskp/222.single-material-color-compare.json",
+            "raw_factor_or_alpha_differences": [
+              {
+                "name": "[0018_Brown]",
+                "owner_base_color_factor": [
+                  0.6470588445663452,
+                  0.16470588743686676,
+                  0.16470588743686676,
+                  1.0
+                ],
+                "converted_base_color_factor": [
+                  0.3762621229909065,
+                  0.02315336617811041,
+                  0.02315336617811041,
+                  1.0
+                ],
+                "max_abs_channel_difference": 0.2707967215754387,
+                "owner_alpha_mode": "MASK",
+                "converted_alpha_mode": "OPAQUE",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              },
+              {
+                "name": "[Translucent Glass Blue]",
+                "owner_base_color_factor": [
+                  0.3921568691730499,
+                  0.5843137502670288,
+                  0.929411768913269,
+                  0.5
+                ],
+                "converted_base_color_factor": [
+                  0.12743768043564743,
+                  0.3005437944157765,
+                  0.846873231509858,
+                  0.5
+                ],
+                "max_abs_channel_difference": 0.2837699558512523,
+                "owner_alpha_mode": "BLEND",
+                "converted_alpha_mode": "BLEND",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              }
+            ]
+          },
+          "surface_transform_applied": true,
+          "surface_unit_basis": "Common final GLB scene units after node transforms; mm = scene units * 1000; not an approved tolerance",
+          "detailed_surface_report_private": "corpus/private/openskp/222.single-transformed-surface.json",
+          "outlier_attribution": {
+            "report_private": "corpus/private/openskp/222.single-outlier-attribution.json",
+            "method": "Scene.dump node transforms + concatenation; source/target glTF mesh and material attribution for sampled >1 mm reverse outliers",
+            "reverse_outliers_over_1mm": 1,
+            "reverse_outlier_source_materials": [
+              {
+                "name": "[Granite Light Gray]",
+                "count": 1
+              }
+            ],
+            "reverse_outlier_source_double_sided_ds_count": 1,
+            "reverse_outlier_source_component_ids": [
+              {
+                "id": "180659",
+                "count": 1
+              }
+            ],
+            "forward_outliers_over_1mm": 0,
+            "interpretation": "Localized sampled surface discrepancy; consistent with front/back/double-sided representation and/or omitted or displaced geometry. It does not prove native SKP intent, rendered appearance, or a global unit/scale error."
+          }
+        }
+      ],
+      "evaluation": {
+        "native_bytes_preserved": true,
+        "default_openskp_preserves_baked_scene_counts_and_bounds": true,
+        "whole_element_loss": "NOT_ESTABLISHED; no complete source-element-to-GLB mapping or exhaustive surface proof",
+        "geometric_1mm_check": "SAMPLED_DIAGNOSTIC_ONLY; see per-direction maxima and outlier percentages",
+        "color_appearance_check": "VERIFICATION_DEFERRED_TO_G1_ADR_F_11",
+        "conditional_representational_acceptance": "NOT_ESTABLISHED; private-draft investigation does not establish native/GLB equivalence, owner approval, or visual approval",
+        "next_verification": "G1 AGT-1.04 and AGT-1.11; direct native-SKP and material/color review",
+        "unit_reconciliation": "OPENSKP_CLI_METRES_CONFIRMED; COMMON_FINAL_GLB_SCENE_UNITS_USED; OWNER_NATIVE_UNIT_METADATA_NOT_INDEPENDENTLY_CERTIFIED",
+        "color_factor_interpretation": "The three non-textured colored-material differences match OpenSKP sRGB-to-linear conversion within float32 rounding; this does not establish rendered appearance equivalence"
+      }
+    },
+    {
+      "sample_id": "personal-2222",
+      "native": {
+        "file_name": "2222.skp",
+        "sha256": "b38049020c0ce7e034dcfe79cdaa9e868383eb6e7e90c9647781866bc7727645",
+        "parser": {
+          "version": "22.0.354",
+          "units": "Meter",
+          "definitions": 82,
+          "instances": 386,
+          "faces": 9145,
+          "tags": 1,
+          "materials": 36
+        },
+        "scene": {
+          "primitive_count": 2635,
+          "triangle_count": 733551,
+          "vertex_count": 1133209,
+          "bounds_metres_y_up": [
+            [
+              11.103025436401367,
+              -0.009999999776482582,
+              -14.878594398498535
+            ],
+            [
+              35.416748046875,
+              14.100000381469727,
+              27.061405181884766
+            ]
+          ],
+          "material_count": 26,
+          "texture_count": 16,
+          "unread_root_entities": 0
+        }
+      },
+      "owner_glb": {
+        "file_name": "2222.glb",
+        "sha256": "cf71407a1276260cfceb53b47b5c8c2bb7b1896ebd7cab9ef447bf5e153f7fd7",
+        "validator": {
+          "path": "corpus/private/2222.glb",
+          "errors": 0,
+          "warnings": 0,
+          "infos": 60,
+          "messages": 60,
+          "truncated": false,
+          "counts": {
+            "2:NODE_EMPTY": 48,
+            "2:IMAGE_NPOT_DIMENSIONS": 11,
+            "2:ACCESSOR_INDEX_TRIANGLE_DEGENERATE": 1
+          },
+          "info": {
+            "generator": "SimLab GLTF",
+            "totalTriangleCount": 731510,
+            "totalVertexCount": 1159610,
+            "drawCallCount": 2534,
+            "materialCount": 18,
+            "hasTextures": true
+          }
+        },
+        "trimesh": {
+          "path": "corpus/private/2222.glb",
+          "load_seconds": 2.0437734127044678,
+          "geometry_count": 2534,
+          "graph_nodes": 5056,
+          "bounds": [
+            [
+              11.103027433736823,
+              -0.010000000991447487,
+              -14.878595580793615
+            ],
+            [
+              35.41674794329799,
+              14.09999985988058,
+              27.061405181885135
+            ]
+          ],
+          "unique_geometry_triangles": 731510,
+          "unique_geometry_vertices": 1159610
+        }
+      },
+      "conversions": [
+        {
+          "mode": "default",
+          "command": "openskp convert --textures corpus/private/2222.skp corpus/private/openskp/2222.openskp.glb",
+          "elapsed_seconds": 20.762,
+          "output": {
+            "file_name": "2222.openskp.glb",
+            "sha256": "b3f6fc77c414c259b2d303655d61a32f6974665f89e32b21f53b930e1d873e83",
+            "size_bytes": 18277816
+          },
+          "validator": {
+            "path": "corpus/private/openskp/2222.openskp.glb",
+            "errors": 0,
+            "warnings": 0,
+            "infos": 137,
+            "messages": 3395,
+            "truncated": false,
+            "counts": {
+              "3:BUFFER_VIEW_TARGET_MISSING": 3258,
+              "2:UNUSED_OBJECT": 120,
+              "2:IMAGE_NPOT_DIMENSIONS": 17
+            },
+            "info": {
+              "generator": "https://github.com/mikedh/trimesh",
+              "totalTriangleCount": 733551,
+              "totalVertexCount": 1133209,
+              "drawCallCount": 2635,
+              "materialCount": 26,
+              "hasTextures": true
+            }
+          },
+          "trimesh": {
+            "path": "corpus/private/openskp/2222.openskp.glb",
+            "load_seconds": 0.3656768798828125,
+            "geometry_count": 2635,
+            "graph_nodes": 2636,
+            "bounds": [
+              [
+                11.103025436401367,
+                -0.009999999776482582,
+                -14.878594398498535
+              ],
+              [
+                35.416748046875,
+                14.100000381469727,
+                27.061405181884766
+              ]
+            ],
+            "unique_geometry_triangles": 733551,
+            "unique_geometry_vertices": 1133209
+          },
+          "bounds_max_abs_difference_from_owner_mm": 0.0019973354561386714,
+          "triangle_difference_from_owner": 2041,
+          "triangle_difference_percent_from_owner": 0.27901190687755467,
+          "source_scene_triangle_count_matches": true,
+          "source_scene_bounds_match": true,
+          "surface_diagnostic": {
+            "owner_to_openskp": {
+              "samples": 2000,
+              "seconds": 4.81598162651062,
+              "mean_mm": 0.0005364832301175003,
+              "p50_mm": 0.00029845086046975666,
+              "p95_mm": 0.0019210628390916747,
+              "p99_mm": 0.002152280032419185,
+              "max_mm": 0.002927426635324082,
+              "over_1mm_count": 0,
+              "over_1mm_percent": 0.0
+            },
+            "openskp_to_owner": {
+              "samples": 2000,
+              "seconds": 4.515575170516968,
+              "mean_mm": 2.4851644851438595,
+              "p50_mm": 0.0002984921065873891,
+              "p95_mm": 0.0021522760974335142,
+              "p99_mm": 150.02130759806403,
+              "max_mm": 190.00147172529435,
+              "over_1mm_count": 38,
+              "over_1mm_percent": 1.9
+            }
+          },
+          "color_diagnostic": {
+            "exact_decoded_pixel_matches": 0,
+            "owner_image_count": 16,
+            "converted_image_count": 23,
+            "material_count_owner": 18,
+            "material_count_converted": 26,
+            "raw_material_differences": [
+              {
+                "name": "[0047_Khaki]",
+                "owner_base_color_factor": [
+                  0.9411764740943909,
+                  0.9019607901573181,
+                  0.5490196347236633,
+                  1.0
+                ],
+                "converted_base_color_factor": [
+                  0.8713671191987972,
+                  0.7912979403326302,
+                  0.26225065752969623,
+                  1.0
+                ],
+                "max_abs_channel_difference": 0.2867689771939671,
+                "owner_alpha_mode": "MASK",
+                "converted_alpha_mode": "OPAQUE",
+                "owner_double_sided": true,
+                "converted_double_sided": false
+              },
+              {
+                "name": "[Translucent Glass Blue]",
+                "owner_base_color_factor": [
+                  0.3921568691730499,
+                  0.5843137502670288,
+                  0.929411768913269,
+                  0.8100000023841858
+                ],
+                "converted_base_color_factor": [
+                  0.12743768043564743,
+                  0.3005437944157765,
+                  0.846873231509858,
+                  0.81
+                ],
+                "max_abs_channel_difference": 0.2837699558512523,
+                "owner_alpha_mode": "BLEND",
+                "converted_alpha_mode": "BLEND",
+                "owner_double_sided": true,
+                "converted_double_sided": false
+              }
+            ],
+            "double_sided_difference_material_names": [
+              "*",
+              "[0047_Khaki]",
+              "[Blacktop Old 01]",
+              "[Carrera Marble]1",
+              "[Grass Dark Green]",
+              "[Metal Aluminum Anodized]",
+              "[Metal Seamed]",
+              "[Metal Silver]1",
+              "[Pavers Flagstone Gray]",
+              "[Roofing Slate Tan]",
+              "[Steel Brushed Stainless]",
+              "[Stone Marble]",
+              "[Translucent Glass Blue]",
+              "[Wood Floor]"
+            ],
+            "appearance_acceptance": "VERIFICATION_DEFERRED_TO_G1_ADR_F_11",
+            "material_name_matched_records": 26,
+            "image_pairs_compared": 23,
+            "image_dimension_mismatches": 0,
+            "exact_decoded_pixel_hash_matches": 0,
+            "max_mean_rgb_channel_abs_difference_0_255": 0.45170833333332894,
+            "max_abs_difference_from_expected_srgb_to_linear": 2.8010094021979626e-08,
+            "alpha_mode_differences": [
+              {
+                "name": "[0047_Khaki]",
+                "owner": "MASK",
+                "converted": "OPAQUE"
+              }
+            ],
+            "double_sided_difference_count": 18,
+            "color_factor_note": "Non-textured colored factors match expected sRGB-to-linear conversion within float32 rounding; texture pixels were re-encoded and have no exact decoded-hash matches",
+            "detailed_color_report_private": "corpus/private/openskp/2222.default-material-color-compare.json",
+            "raw_factor_or_alpha_differences": [
+              {
+                "name": "[0047_Khaki]",
+                "owner_base_color_factor": [
+                  0.9411764740943909,
+                  0.9019607901573181,
+                  0.5490196347236633,
+                  1.0
+                ],
+                "converted_base_color_factor": [
+                  0.8713671191987972,
+                  0.7912979403326302,
+                  0.26225065752969623,
+                  1.0
+                ],
+                "max_abs_channel_difference": 0.2867689771939671,
+                "owner_alpha_mode": "MASK",
+                "converted_alpha_mode": "OPAQUE",
+                "owner_double_sided": true,
+                "converted_double_sided": false
+              },
+              {
+                "name": "[Translucent Glass Blue]",
+                "owner_base_color_factor": [
+                  0.3921568691730499,
+                  0.5843137502670288,
+                  0.929411768913269,
+                  0.8100000023841858
+                ],
+                "converted_base_color_factor": [
+                  0.12743768043564743,
+                  0.3005437944157765,
+                  0.846873231509858,
+                  0.81
+                ],
+                "max_abs_channel_difference": 0.2837699558512523,
+                "owner_alpha_mode": "BLEND",
+                "converted_alpha_mode": "BLEND",
+                "owner_double_sided": true,
+                "converted_double_sided": false
+              }
+            ]
+          },
+          "surface_transform_applied": true,
+          "surface_unit_basis": "Common final GLB scene units after node transforms; mm = scene units * 1000; not an approved tolerance",
+          "detailed_surface_report_private": "corpus/private/openskp/2222.default-transformed-surface.json",
+          "outlier_attribution": {
+            "report_private": "corpus/private/openskp/2222.default-outlier-attribution.json",
+            "method": "Scene.dump node transforms + concatenation; source/target glTF mesh and material attribution for sampled >1 mm reverse outliers",
+            "reverse_outliers_over_1mm": 38,
+            "reverse_outlier_source_materials": [
+              {
+                "name": "[Pavers Modular Brick]",
+                "count": 38
+              }
+            ],
+            "reverse_outlier_source_double_sided_ds_count": 35,
+            "reverse_outlier_source_component_ids": [
+              {
+                "id": "597749",
+                "count": 12
+              },
+              {
+                "id": "614979",
+                "count": 10
+              },
+              {
+                "id": "608063",
+                "count": 7
+              },
+              {
+                "id": "623304",
+                "count": 3
+              },
+              {
+                "id": "635039",
+                "count": 3
+              },
+              {
+                "id": "652690",
+                "count": 3
+              }
+            ],
+            "forward_outliers_over_1mm": 0,
+            "interpretation": "Localized sampled surface discrepancy; consistent with front/back/double-sided representation and/or omitted or displaced geometry. It does not prove native SKP intent, rendered appearance, or a global unit/scale error."
+          }
+        },
+        {
+          "mode": "single_surface",
+          "command": "openskp convert --textures --single-surface corpus/private/2222.skp corpus/private/openskp/2222.openskp-single.glb",
+          "elapsed_seconds": 20.442,
+          "output": {
+            "file_name": "2222.openskp-single.glb",
+            "sha256": "e1a503d26920438823d9950f0ef08561ec3741b68a4b930b2267b259d8247b67",
+            "size_bytes": 17953468
+          },
+          "validator": {
+            "path": "corpus/private/openskp/2222.openskp-single.glb",
+            "errors": 0,
+            "warnings": 0,
+            "infos": 127,
+            "messages": 3188,
+            "truncated": false,
+            "counts": {
+              "3:BUFFER_VIEW_TARGET_MISSING": 3061,
+              "2:UNUSED_OBJECT": 116,
+              "2:IMAGE_NPOT_DIMENSIONS": 11
+            },
+            "info": {
+              "generator": "https://github.com/mikedh/trimesh",
+              "totalTriangleCount": 725163,
+              "totalVertexCount": 1122814,
+              "drawCallCount": 2528,
+              "materialCount": 18,
+              "hasTextures": true
+            }
+          },
+          "trimesh": {
+            "path": "corpus/private/openskp/2222.openskp-single.glb",
+            "load_seconds": 0.25195765495300293,
+            "geometry_count": 2528,
+            "graph_nodes": 2529,
+            "bounds": [
+              [
+                11.103025436401367,
+                -0.009999999776482582,
+                -14.878594398498535
+              ],
+              [
+                35.416748046875,
+                14.100000381469727,
+                27.061405181884766
+              ]
+            ],
+            "unique_geometry_triangles": 725163,
+            "unique_geometry_vertices": 1122814
+          },
+          "bounds_max_abs_difference_from_owner_mm": 0.0019973354561386714,
+          "triangle_difference_from_owner": -6347,
+          "triangle_difference_percent_from_owner": -0.8676573115883583,
+          "source_scene_triangle_count_matches": false,
+          "source_scene_bounds_match": true,
+          "surface_diagnostic": {
+            "owner_to_openskp": {
+              "samples": 2000,
+              "seconds": 4.591706991195679,
+              "mean_mm": 0.0005364832301181315,
+              "p50_mm": 0.00029845086046975666,
+              "p95_mm": 0.0019210628390916747,
+              "p99_mm": 0.002152280032419185,
+              "max_mm": 0.002927426635324082,
+              "over_1mm_count": 0,
+              "over_1mm_percent": 0.0
+            },
+            "openskp_to_owner": {
+              "samples": 2000,
+              "seconds": 4.41818904876709,
+              "mean_mm": 2.91149495822825,
+              "p50_mm": 0.0002988381604396295,
+              "p95_mm": 0.002152276474021164,
+              "p99_mm": 156.1510654880044,
+              "max_mm": 190.00123787743684,
+              "over_1mm_count": 48,
+              "over_1mm_percent": 2.4
+            }
+          },
+          "color_diagnostic": {
+            "exact_decoded_pixel_matches": 0,
+            "owner_image_count": 16,
+            "converted_image_count": 16,
+            "material_count_owner": 18,
+            "material_count_converted": 18,
+            "raw_material_differences": [
+              {
+                "name": "[0047_Khaki]",
+                "owner_base_color_factor": [
+                  0.9411764740943909,
+                  0.9019607901573181,
+                  0.5490196347236633,
+                  1.0
+                ],
+                "converted_base_color_factor": [
+                  0.8713671191987972,
+                  0.7912979403326302,
+                  0.26225065752969623,
+                  1.0
+                ],
+                "max_abs_channel_difference": 0.2867689771939671,
+                "owner_alpha_mode": "MASK",
+                "converted_alpha_mode": "OPAQUE",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              },
+              {
+                "name": "[Translucent Glass Blue]",
+                "owner_base_color_factor": [
+                  0.3921568691730499,
+                  0.5843137502670288,
+                  0.929411768913269,
+                  0.8100000023841858
+                ],
+                "converted_base_color_factor": [
+                  0.12743768043564743,
+                  0.3005437944157765,
+                  0.846873231509858,
+                  0.81
+                ],
+                "max_abs_channel_difference": 0.2837699558512523,
+                "owner_alpha_mode": "BLEND",
+                "converted_alpha_mode": "BLEND",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              }
+            ],
+            "double_sided_difference_material_names": [],
+            "appearance_acceptance": "VERIFICATION_DEFERRED_TO_G1_ADR_F_11",
+            "material_name_matched_records": 18,
+            "image_pairs_compared": 16,
+            "image_dimension_mismatches": 0,
+            "exact_decoded_pixel_hash_matches": 0,
+            "max_mean_rgb_channel_abs_difference_0_255": 0.45170833333332894,
+            "max_abs_difference_from_expected_srgb_to_linear": 2.8010094021979626e-08,
+            "alpha_mode_differences": [
+              {
+                "name": "[0047_Khaki]",
+                "owner": "MASK",
+                "converted": "OPAQUE"
+              }
+            ],
+            "double_sided_difference_count": 0,
+            "color_factor_note": "Non-textured colored factors match expected sRGB-to-linear conversion within float32 rounding; texture pixels were re-encoded and have no exact decoded-hash matches",
+            "detailed_color_report_private": "corpus/private/openskp/2222.single-material-color-compare.json",
+            "raw_factor_or_alpha_differences": [
+              {
+                "name": "[0047_Khaki]",
+                "owner_base_color_factor": [
+                  0.9411764740943909,
+                  0.9019607901573181,
+                  0.5490196347236633,
+                  1.0
+                ],
+                "converted_base_color_factor": [
+                  0.8713671191987972,
+                  0.7912979403326302,
+                  0.26225065752969623,
+                  1.0
+                ],
+                "max_abs_channel_difference": 0.2867689771939671,
+                "owner_alpha_mode": "MASK",
+                "converted_alpha_mode": "OPAQUE",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              },
+              {
+                "name": "[Translucent Glass Blue]",
+                "owner_base_color_factor": [
+                  0.3921568691730499,
+                  0.5843137502670288,
+                  0.929411768913269,
+                  0.8100000023841858
+                ],
+                "converted_base_color_factor": [
+                  0.12743768043564743,
+                  0.3005437944157765,
+                  0.846873231509858,
+                  0.81
+                ],
+                "max_abs_channel_difference": 0.2837699558512523,
+                "owner_alpha_mode": "BLEND",
+                "converted_alpha_mode": "BLEND",
+                "owner_double_sided": true,
+                "converted_double_sided": true
+              }
+            ]
+          },
+          "surface_transform_applied": true,
+          "surface_unit_basis": "Common final GLB scene units after node transforms; mm = scene units * 1000; not an approved tolerance",
+          "detailed_surface_report_private": "corpus/private/openskp/2222.single-transformed-surface.json",
+          "outlier_attribution": {
+            "report_private": "corpus/private/openskp/2222.single-outlier-attribution.json",
+            "method": "Scene.dump node transforms + concatenation; source/target glTF mesh and material attribution for sampled >1 mm reverse outliers",
+            "reverse_outliers_over_1mm": 48,
+            "reverse_outlier_source_materials": [
+              {
+                "name": "[Pavers Modular Brick]",
+                "count": 48
+              }
+            ],
+            "reverse_outlier_source_double_sided_ds_count": 35,
+            "reverse_outlier_source_component_ids": [
+              {
+                "id": "597749",
+                "count": 20
+              },
+              {
+                "id": "614979",
+                "count": 13
+              },
+              {
+                "id": "608063",
+                "count": 7
+              },
+              {
+                "id": "635039",
+                "count": 5
+              },
+              {
+                "id": "652690",
+                "count": 3
+              }
+            ],
+            "forward_outliers_over_1mm": 0,
+            "interpretation": "Localized sampled surface discrepancy; consistent with front/back/double-sided representation and/or omitted or displaced geometry. It does not prove native SKP intent, rendered appearance, or a global unit/scale error."
+          }
+        }
+      ],
+      "evaluation": {
+        "native_bytes_preserved": true,
+        "default_openskp_preserves_baked_scene_counts_and_bounds": true,
+        "whole_element_loss": "NOT_ESTABLISHED; no complete source-element-to-GLB mapping or exhaustive surface proof",
+        "geometric_1mm_check": "SAMPLED_DIAGNOSTIC_ONLY; see per-direction maxima and outlier percentages",
+        "color_appearance_check": "VERIFICATION_DEFERRED_TO_G1_ADR_F_11",
+        "conditional_representational_acceptance": "NOT_ESTABLISHED; private-draft investigation does not establish native/GLB equivalence, owner approval, or visual approval",
+        "next_verification": "G1 AGT-1.04 and AGT-1.11; direct native-SKP and material/color review",
+        "unit_reconciliation": "OPENSKP_CLI_METRES_CONFIRMED; COMMON_FINAL_GLB_SCENE_UNITS_USED; OWNER_NATIVE_UNIT_METADATA_NOT_INDEPENDENTLY_CERTIFIED",
+        "color_factor_interpretation": "The three non-textured colored-material differences match OpenSKP sRGB-to-linear conversion within float32 rounding; this does not establish rendered appearance equivalence"
+      }
+    }
+  ],
+  "intake_reconciliation": "docs/execution/corpus-intake-reconciliation.md",
+  "task": "AGT-0.04 private-draft investigation; Phase 0 remains open"
+}
