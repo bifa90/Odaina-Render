@@ -1,0 +1,20 @@
+{
+  "board_template": "PENDING_OWNER_REVIEW",
+  "include_manifest": true,
+  "include_schedules": false,
+  "naming_pattern": "PENDING_NOT_GENERATED",
+  "pack_id": "PRIVATE-DRAFT-PERSONAL-222-NO-OUTPUT",
+  "profiles": [],
+  "variant_matrix": {
+    "status": "PENDING_NOT_GENERATED",
+    "variants": []
+  },
+  "views": [
+    "persp",
+    "ortho",
+    "section",
+    "plan",
+    "elevation",
+    "rcp"
+  ]
+}

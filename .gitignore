@@ -1,3 +1,7 @@
 /target/
 **/target/
 .DS_Store
+
+# Private Corpus media must remain local; only fingerprints/metadata belong in git.
+/corpus/private/
+__pycache__/

@@ -1,0 +1,98 @@
+{
+  "requirements": [
+    {
+      "criterion": "Preserve the native SKP bytes and recorded SHA-256/size.",
+      "evidence": "b38049020c0ce7e034dcfe79cdaa9e868383eb6e7e90c9647781866bc7727645",
+      "id": "native-preservation",
+      "status": "PASS_METADATA"
+    },
+    {
+      "criterion": "Preserve the owner-supplied GLB as a separate derived comparison input.",
+      "evidence": "cf71407a1276260cfceb53b47b5c8c2bb7b1896ebd7cab9ef447bf5e153f7fd7",
+      "id": "derived-integrity",
+      "status": "PASS_METADATA"
+    },
+    {
+      "criterion": "Retain GSketch parse/export/re-read and cut-list smoke evidence without claiming SketchUp verification.",
+      "evidence": {
+        "cutlist_rows": 30,
+        "faces": 226422,
+        "groups": 1,
+        "roundtrip": "matched",
+        "scenes": 0
+      },
+      "id": "skp-parser-roundtrip",
+      "status": "PASS_SMOKE_NOT_SKETCHUP"
+    },
+    {
+      "criterion": "Retain glTF validator structural results without claiming visual fidelity.",
+      "evidence": {
+        "errors": 0,
+        "informational_findings": 60,
+        "warnings": 0
+      },
+      "id": "glb-structural-validation",
+      "status": "PASS_STRUCTURAL_NOT_VISUAL"
+    },
+    {
+      "criterion": "Record triangle, bounds, and sampled-surface differences; do not claim losslessness.",
+      "evidence": {
+        "bounds_max_abs_difference_mm": 0.0037,
+        "surface_difference_approx_mm": "about 190",
+        "triangles": {
+          "difference": 5488,
+          "glb": 731510,
+          "percent_approx": 0.76,
+          "skp_stl": 726022
+        }
+      },
+      "id": "geometry-comparison",
+      "status": "REVIEWED_WITH_DIFFERENCES"
+    },
+    {
+      "criterion": "Review the existing native screenshots and application-version captures; do not request another full set for resolved evidence.",
+      "evidence": "reference-pack.json screenshots",
+      "id": "existing-visual-references",
+      "status": "REVIEWED_EXISTING_REFERENCES"
+    },
+    {
+      "criterion": "Review independent same-camera neutral renders of the GSketch-derived SKP STL proxy and owner GLB; retain limitations and diagnostic pixel measurements.",
+      "direct_native_skp_render": "NOT_PERFORMED",
+      "evidence": "reference-pack.json visual_review; docs/execution/private-drafts/visual-review.md",
+      "id": "proxy-glb-visual-review",
+      "status": "REVIEWED_WITH_LIMITATIONS"
+    },
+    {
+      "criterion": "Compare native SKP and GLB in an independent viewer with a repeatable camera.",
+      "direct_native_render_status": "VERIFICATION_DEFERRED",
+      "evidence": "reference-pack.json visual_review",
+      "id": "independent-glb-visual",
+      "next_step": "Review the retained private previews with the owner; direct native-SKP rendering remains pending for the final visual gate. No new full screenshot set is requested.",
+      "owner": "project owner",
+      "proxy_review_status": "COMPLETED_LIMITED_NEUTRAL_GEOMETRY",
+      "status": "VERIFICATION_DEFERRED"
+    },
+    {
+      "criterion": "Provide persp, ortho, section, plan, elevation, and rcp under ADR-F-09.",
+      "generated_views": [],
+      "id": "required-views",
+      "status": "PENDING_NOT_GENERATED"
+    },
+    {
+      "criterion": "Owner approval of expectations, numeric visual thresholds, output format, and expected outputs.",
+      "id": "owner-approval",
+      "numeric_visual_threshold": "PENDING_OWNER_REVIEW",
+      "output_format": "PENDING_FORMAT_REVIEW",
+      "status": "PENDING_OWNER_REVIEW"
+    }
+  ],
+  "rights_scope": "private testing only; public distribution not approved",
+  "sample_id": "personal-2222",
+  "status": "PRIVATE_DRAFT_FINALIZED_WITH_LIMITATIONS_NOT_OWNER_APPROVED",
+  "warnings": [
+    "NO_NUMERIC_VISUAL_THRESHOLD_APPROVED",
+    "NO_OUTPUT_FORMAT_APPROVED",
+    "NO_EXPECTED_OUTPUT_APPROVED",
+    "DIRECT_SKP_VISUAL_EQUIVALENCE_NOT_ESTABLISHED"
+  ]
+}
